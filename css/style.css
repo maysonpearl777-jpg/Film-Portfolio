@@ -756,6 +756,276 @@ body {
         letter-spacing: 1.5px;
     }
 
+
+/* ========================================
+   ABOUT ME PAGE
+   ======================================== */
+
+.about-page {
+    background: var(--dark-purple);
+    min-height: 100svh;
+}
+
+
+/* SOLID NAVIGATION RIBBON */
+
+.about-page .site-header {
+    background: var(--dark-purple);
+    backdrop-filter: none;
+}
+
+
+/* MAIN PAGE CONTAINER */
+
+.about-main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 150px 7% 60px;
+}
+
+
+/* PAGE TITLE */
+
+.about-intro {
+    margin-bottom: 60px;
+}
+
+
+/* PERSONAL BIOGRAPHY LAYOUT */
+
+.about-profile {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 8%;
+    padding-bottom: 80px;
+}
+
+
+/* BIOGRAPHY TEXT */
+
+.about-label {
+    color: var(--orange);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.about-biography h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.about-biography > p:not(.about-label) {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+    color: var(--cream);
+    opacity: 0.85;
+    margin-bottom: 22px;
+    max-width: 650px;
+}
+
+
+/* PERSONAL PHOTOGRAPH */
+
+.about-photo {
+    width: 100%;
+    overflow: hidden;
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* TEMPORARY PHOTO PLACEHOLDER */
+
+.about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--plum);
+    border: 1px solid rgba(241, 230, 216, 0.15);
+}
+
+.about-photo-placeholder p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--cream);
+    opacity: 0.7;
+}
+
+
+/* CREATIVE SPECIALTIES */
+
+.about-specialties {
+    padding: 65px 0 80px;
+    border-top: 1px solid rgba(241, 230, 216, 0.15);
+}
+
+.about-specialties > h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+}
+
+.specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* SPECIALTY CARDS */
+
+.specialty-card {
+    padding: 35px 28px;
+    background: transparent;
+    border: 1px solid rgba(241, 230, 216, 0.2);
+
+    transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.specialty-card:hover {
+    border-color: var(--orange);
+    background: rgba(237, 146, 84, 0.04);
+    box-shadow: 0 0 15px rgba(237, 146, 84, 0.10);
+}
+
+.specialty-number {
+    display: block;
+    color: var(--orange);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.specialty-card h3 {
+    font-size: clamp(17px, 1.6vw, 22px);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.specialty-card p {
+    color: var(--cream);
+    opacity: 0.8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* CONTACT SECTION */
+
+.about-contact {
+    padding: 70px 0 40px;
+    text-align: center;
+    border-top: 1px solid rgba(241, 230, 216, 0.15);
+}
+
+.about-contact h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.about-contact h2 span {
+    color: var(--orange);
+}
+
+.about-contact p {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.8;
+}
+
+
+/* TABLET STYLING */
+
+@media (max-width: 900px) {
+
+    .about-profile {
+        gap: 5%;
+    }
+
+    .specialty-grid {
+        gap: 15px;
+    }
+
+    .specialty-card {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* MOBILE STYLING */
+
+@media (max-width: 600px) {
+
+    .about-main {
+        padding: 110px 6% 40px;
+    }
+
+    .about-intro {
+        margin-bottom: 35px;
+    }
+
+    .about-profile {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-bottom: 50px;
+    }
+
+    .about-biography h2 {
+        margin-bottom: 20px;
+    }
+
+    .about-biography > p:not(.about-label) {
+        font-size: 14px;
+    }
+
+    .about-photo {
+        max-width: 450px;
+    }
+
+    .specialty-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-specialties {
+        padding: 40px 0 50px;
+    }
+
+    .specialty-card {
+        padding: 30px;
+    }
+
+    .about-contact {
+        padding: 45px 0 25px;
+    }
+
+}
+
+
 }
 
 
