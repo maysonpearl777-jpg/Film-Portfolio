@@ -393,3 +393,306 @@ button:focus-visible {
     }
 
 }
+
+/* ========================================
+   SHARED WEBSITE TYPOGRAPHY
+   ======================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.logo,
+.navigation a {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-subheading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   MY WORK PAGE
+   ======================================== */
+
+.work-page {
+    background: var(--dark-purple);
+    min-height: 100svh;
+}
+
+
+/* SOLID NAVIGATION RIBBON */
+
+.work-page .site-header {
+    background: var(--dark-purple);
+    backdrop-filter: none;
+}
+
+
+/* MAIN PAGE CONTAINER */
+
+.work-main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 150px 7% 60px;
+}
+
+
+/* PAGE INTRODUCTION */
+
+.work-intro {
+    margin-bottom: 65px;
+}
+
+.page-title {
+    font-size: clamp(50px, 7vw, 100px);
+    font-weight: 500;
+    letter-spacing: -4px;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 20px;
+}
+
+.page-title span {
+    color: var(--orange);
+}
+
+.page-subheading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+}
+
+
+/* PORTFOLIO SECTIONS */
+
+.work-section {
+    padding: 35px 0 65px;
+    margin-bottom: 25px;
+    border-top: 1px solid rgba(241, 230, 216, 0.15);
+}
+
+.work-label {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+
+/* VIDEO PLAYER */
+
+.portfolio-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #100C17;
+    overflow: hidden;
+}
+
+.portfolio-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* PROJECT PLACEHOLDER */
+
+.project-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--plum);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: var(--cream);
+    border: 1px solid rgba(241, 230, 216, 0.10);
+}
+
+.project-placeholder span {
+    font-size: 35px;
+    color: var(--orange);
+}
+
+.project-placeholder p {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+
+/* PROJECT INFORMATION */
+
+.work-description {
+    margin-top: 30px;
+}
+
+.work-description h2 {
+    font-size: clamp(25px, 3vw, 42px);
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.work-description p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--cream);
+    opacity: 0.8;
+    max-width: 750px;
+}
+
+.project-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.project-details span {
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* CONTACT INVITATION */
+
+.work-contact {
+    text-align: center;
+    padding: 70px 0 40px;
+    border-top: 1px solid rgba(241, 230, 216, 0.15);
+}
+
+.work-contact h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.work-contact h2 span {
+    color: var(--orange);
+}
+
+.work-contact p {
+    font-size: 15px;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.contact-link {
+    display: inline-block;
+    color: var(--orange);
+    border-bottom: 1px solid var(--orange);
+    padding-bottom: 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--cream);
+}
+
+
+/* SOLID PAGE FOOTER */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--dark-purple);
+    padding: 30px 6%;
+    border-top: 1px solid rgba(241, 230, 216, 0.12);
+}
+
+.page-footer p,
+.page-footer a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--cream);
+}
+
+.page-footer a:hover {
+    color: var(--orange);
+}
+
+
+/* MOBILE STYLING */
+
+@media (max-width: 600px) {
+
+    .work-main {
+        padding: 110px 6% 40px;
+    }
+
+    .work-intro {
+        margin-bottom: 40px;
+    }
+
+    .page-title {
+        letter-spacing: -2px;
+    }
+
+    .page-subheading {
+        font-size: 10px;
+        gap: 12px;
+        letter-spacing: 1px;
+    }
+
+    .work-section {
+        padding: 25px 0 40px;
+    }
+
+    .work-description {
+        margin-top: 20px;
+    }
+
+    .work-description p {
+        font-size: 14px;
+    }
+
+    .project-details {
+        gap: 15px;
+    }
+
+    .project-placeholder p {
+        font-size: 12px;
+    }
+
+    .work-contact {
+        padding: 45px 0 25px;
+    }
+
+    .page-footer {
+        padding: 25px 6%;
+    }
+
+    .page-footer p,
+    .page-footer a {
+        font-size: 9px;
+    }
+
+}
+
