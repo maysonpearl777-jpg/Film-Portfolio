@@ -1,10 +1,13 @@
 
-/* ========================================
-   MAYSON MCQUEENEY — CREATIVE PORTFOLIO
-   ======================================== */
+/* =====================================================
+   MAYSON MCQUEENEY
+   CREATIVE PORTFOLIO — MASTER STYLESHEET
+   ===================================================== */
 
 
-/* COLOR PALETTE */
+/* =====================================================
+   01. COLOR PALETTE
+   ===================================================== */
 
 :root {
     --dark-purple: #1C1428;
@@ -12,10 +15,17 @@
     --dusty-purple: #60466F;
     --orange: #ED9254;
     --cream: #F1E6D8;
+
+    --border-color: rgba(241, 230, 216, 0.15);
+    --muted-text: rgba(241, 230, 216, 0.8);
+
+    --main-font: 'Inter', sans-serif;
 }
 
 
-/* GLOBAL STYLING */
+/* =====================================================
+   02. GLOBAL STYLING
+   ===================================================== */
 
 * {
     margin: 0;
@@ -25,13 +35,16 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    background-color: var(--dark-purple);
+    background: var(--dark-purple);
     color: var(--cream);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--main-font);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
 a {
@@ -48,75 +61,58 @@ img {
     max-width: 100%;
 }
 
-.homepage {
-    min-height: 100svh;
-    overflow-x: hidden;
+::selection {
+    background: var(--orange);
+    color: var(--dark-purple);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
 }
 
 
-/* BACKGROUND SHOWREEL */
-
-.video-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-    overflow: hidden;
-    background-color: var(--dark-purple);
-}
-
-.video-background video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.video-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(28, 20, 40, 0.70) 0%,
-        rgba(28, 20, 40, 0.35) 55%,
-        rgba(28, 20, 40, 0.15) 100%
-    );
-}
-
-
-/* NAVIGATION RIBBON */
+/* =====================================================
+   03. NAVIGATION RIBBON
+   ===================================================== */
 
 .site-header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
     width: 100%;
     min-height: 80px;
-    padding: 20px 6%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(28, 20, 40, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(241, 230, 216, 0.12);
+
+    padding: 20px 6%;
+
+    background: var(--dark-purple);
+    border-bottom: 1px solid var(--border-color);
+
     z-index: 100;
 }
 
 
-/* HOME LOGO */
+/* WEBSITE NAME */
 
 .logo {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    font-family: var(--main-font);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     color: var(--cream);
+
     transition: color 0.3s ease;
 }
 
 .logo:hover {
     color: var(--orange);
 }
+
 
 /* NAVIGATION LINKS */
 
@@ -128,10 +124,16 @@ img {
 
 .navigation a {
     position: relative;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 1px;
+
+    font-family: var(--main-font);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--cream);
     padding: 6px 0;
+
     transition: color 0.3s ease;
 }
 
@@ -141,19 +143,24 @@ img {
 }
 
 
-/* HANDCRAFTED NAVIGATION UNDERLINE */
+/* HAND-DRAWN ORANGE UNDERLINE */
 
 .navigation a::after {
     content: '';
+
     position: absolute;
     bottom: 0;
     left: 0;
+
     width: 100%;
     height: 2px;
+
     background: var(--orange);
     border-radius: 40% 60% 30% 70%;
+
     transform: scaleX(0) rotate(-2deg);
     transform-origin: left;
+
     transition: transform 0.3s ease;
 }
 
@@ -163,31 +170,119 @@ img {
 }
 
 
-/* MOBILE MENU */
+/* MOBILE MENU BUTTON */
 
 .menu-toggle {
     display: none;
+
     background: none;
     border: none;
+
     color: var(--cream);
     font-size: 25px;
 }
 
 
-/* HOMEPAGE HERO */
+/* =====================================================
+   04. HOMEPAGE LAYOUT
+   ===================================================== */
+
+.homepage {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    isolation: isolate;
+}
+
+.homepage .site-header {
+    grid-column: 1;
+    grid-row: 1;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   05. BACKGROUND SHOWREEL
+   ===================================================== */
+
+.video-background {
+    grid-column: 1;
+    grid-row: 2;
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: var(--dark-purple);
+
+    z-index: 0;
+}
+
+.video-background video {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* DARK PURPLE VIDEO OVERLAY */
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(28, 20, 40, 0.55) 0%,
+        rgba(28, 20, 40, 0.40) 50%,
+        rgba(28, 20, 40, 0.25) 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   06. HOMEPAGE TITLE
+   ===================================================== */
 
 .home-hero {
+    grid-column: 1;
+    grid-row: 2;
+
     position: relative;
-    min-height: 100svh;
+
     display: flex;
-    justify-content: flex-start;
     align-items: center;
-    padding: 120px 7% 100px;
+    justify-content: flex-start;
+
+    min-height: 0;
+    padding: 40px 7%;
+
+    z-index: 2;
 }
 
 .hero-content {
     width: 100%;
     text-align: left;
+
     animation: fadeIn 1.2s ease both;
 }
 
@@ -198,11 +293,16 @@ img {
     display: flex;
     flex-wrap: wrap;
     gap: 28px;
+
+    font-family: var(--main-font);
     font-size: clamp(12px, 1.2vw, 18px);
-    font-weight: 500;
-    text-transform: uppercase;
+    font-weight: 400;
+
     letter-spacing: 2px;
+    text-transform: uppercase;
+
     color: var(--cream);
+
     margin-bottom: 12px;
 }
 
@@ -216,247 +316,185 @@ img {
 
 .handdrawn-name {
     display: block;
+
     width: 55vw;
     max-width: 950px;
+
     height: auto;
+
     object-fit: contain;
+
     margin-left: -2.2%;
 }
 
 
-/* DECORATIVE STAR */
+/* UNUSED DECORATIVE ELEMENTS */
 
 .decorative-star {
     display: none;
 }
 
 
-/* HOMEPAGE FOOTER */
+/* =====================================================
+   07. SHARED BUTTON STYLING
+   ===================================================== */
+
+.work-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family: var(--main-font);
+    font-size: 14px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+
+    color: var(--cream);
+    background: transparent;
+
+    border: 1px solid var(--cream);
+    border-radius: 0;
+
+    padding: 22px 38px;
+    margin-top: 25px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ORANGE GLOW EFFECT */
+
+.work-button:hover,
+.work-button:focus-visible {
+    color: var(--orange);
+
+    border-color: var(--orange);
+
+    background: rgba(237, 146, 84, 0.08);
+
+    box-shadow:
+        0 0 15px rgba(237, 146, 84, 0.25),
+        inset 0 0 10px rgba(237, 146, 84, 0.08);
+}
+
+
+/* =====================================================
+   08. HOMEPAGE FOOTER
+   ===================================================== */
 
 .home-footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 25px 6%;
+    grid-column: 1;
+    grid-row: 3;
+
+    position: relative;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 5;
+
+    width: 100%;
+    padding: 15px 6%;
+
+    background: var(--dark-purple);
+
+    border-top: 1px solid var(--border-color);
+
+    z-index: 10;
 }
 
 .home-footer p {
     font-size: 11px;
+    font-weight: 400;
     letter-spacing: 1px;
-    color: var(--cream);
-    opacity: 0.7;
+
+    color: var(--muted-text);
 }
 
 
-/* VIDEO PAUSE BUTTON */
+/* VIDEO PLAY AND PAUSE BUTTON */
 
 .video-toggle {
     width: 42px;
     height: 42px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     border: 1px solid var(--cream);
     border-radius: 50%;
-    background: rgba(28, 20, 40, 0.35);
+
+    background: transparent;
     color: var(--cream);
+
     font-size: 17px;
-    transition: all 0.3s ease;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease;
 }
 
 .video-toggle:hover {
     color: var(--dark-purple);
+
     background: var(--orange);
     border-color: var(--orange);
 }
 
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--orange);
-    outline-offset: 5px;
-}
 
+/* =====================================================
+   09. SHARED INTERIOR PAGE LAYOUT
+   ===================================================== */
 
-/* ENTRANCE ANIMATION */
+.work-page,
+.about-page,
+.contact-page {
+    display: flex;
+    flex-direction: column;
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* TABLET STYLING */
-
-@media (max-width: 1000px) {
-
-    .navigation {
-        gap: 25px;
-    }
-
-    .handdrawn-name {
-        width: 70vw;
-    }
-
-    .hero-subheading {
-        gap: 18px;
-        letter-spacing: 1.5px;
-    }
-
-}
-
-
-/* MOBILE STYLING */
-
-@media (max-width: 600px) {
-
-    .site-header {
-        min-height: 65px;
-        padding: 18px 6%;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .navigation {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 30px;
-        background: var(--dark-purple);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 25px;
-    }
-
-    .navigation.open {
-        display: flex;
-    }
-
-    .home-hero {
-        padding: 100px 6% 80px;
-    }
-
-    .hero-subheading {
-        font-size: 11px;
-        letter-spacing: 0.8px;
-        gap: 12px;
-        margin-bottom: 8px;
-    }
-
-    .handdrawn-name {
-        width: 100%;
-        max-width: none;
-        margin-left: -2%;
-    }
-
-    .video-overlay {
-        background: rgba(28, 20, 40, 0.50);
-    }
-
-    .home-footer {
-        padding: 20px 6%;
-    }
-
-    .home-footer p {
-        font-size: 9px;
-    }
-
-}
-
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
-}
-
-/* ========================================
-   SHARED WEBSITE TYPOGRAPHY
-   ======================================== */
-
-body {
-    font-family: 'Inter', sans-serif;
-}
-
-.logo,
-.navigation a {
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.hero-subheading {
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-}
-
-
-/* ========================================
-   MY WORK PAGE
-   ======================================== */
-
-.work-page {
-    background: var(--dark-purple);
+    min-height: 100vh;
     min-height: 100svh;
-}
 
-
-/* SOLID NAVIGATION RIBBON */
-
-.work-page .site-header {
     background: var(--dark-purple);
-    backdrop-filter: none;
 }
 
+.work-main,
+.about-main,
+.contact-main {
+    flex: 1;
 
-/* MAIN PAGE CONTAINER */
-
-.work-main {
     width: 100%;
     max-width: 1400px;
+
     margin: 0 auto;
-    padding: 150px 7% 60px;
+    padding: 70px 7% 60px;
 }
 
 
-/* PAGE INTRODUCTION */
-
-.work-intro {
-    margin-bottom: 65px;
-}
+/* =====================================================
+   10. PAGE TITLES
+   ===================================================== */
 
 .page-title {
+    color: var(--cream);
+
     font-size: clamp(50px, 7vw, 100px);
     font-weight: 500;
+
     letter-spacing: -4px;
     line-height: 1.1;
-    color: var(--cream);
+
     margin-bottom: 20px;
 }
 
@@ -464,15 +502,47 @@ body {
     color: var(--orange);
 }
 
+
+/* HAND-DRAWN PAGE HEADINGS */
+
+.handdrawn-page-title {
+    display: block;
+
+    width: 500px;
+    max-width: 100%;
+
+    height: auto;
+
+    margin-top: -45px;
+    margin-bottom: -40px;
+    margin-left: -18px;
+}
+
+
+/* PAGE SUBHEADINGS */
+
 .page-subheading {
     display: flex;
     flex-wrap: wrap;
     gap: 28px;
+
+    font-family: var(--main-font);
     font-size: 13px;
     font-weight: 400;
+
     letter-spacing: 2px;
     text-transform: uppercase;
+
     color: var(--cream);
+}
+
+
+/* =====================================================
+   11. MY WORK PAGE
+   ===================================================== */
+
+.work-intro {
+    margin-bottom: 65px;
 }
 
 
@@ -481,15 +551,18 @@ body {
 .work-section {
     padding: 35px 0 65px;
     margin-bottom: 25px;
-    border-top: 1px solid rgba(241, 230, 216, 0.15);
+
+    border-top: 1px solid var(--border-color);
 }
 
 .work-label {
     color: var(--orange);
+
     font-size: 12px;
     font-weight: 400;
-    text-transform: uppercase;
     letter-spacing: 2px;
+    text-transform: uppercase;
+
     margin-bottom: 20px;
 }
 
@@ -498,32 +571,44 @@ body {
 
 .portfolio-video {
     width: 100%;
+
     aspect-ratio: 16 / 9;
+
     background: #100C17;
     overflow: hidden;
 }
 
-.portfolio-video video {
+.portfolio-video video,
+.portfolio-video iframe {
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: contain;
+
+    border: none;
 }
 
 
-/* PROJECT PLACEHOLDER */
+/* FEATURED PROJECT PLACEHOLDER */
 
 .project-placeholder {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: var(--plum);
+
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
+
     gap: 20px;
+
+    background: var(--plum);
     color: var(--cream);
-    border: 1px solid rgba(241, 230, 216, 0.10);
+
+    border: 1px solid var(--border-color);
 }
 
 .project-placeholder span {
@@ -547,67 +632,291 @@ body {
 .work-description h2 {
     font-size: clamp(25px, 3vw, 42px);
     font-weight: 500;
+
     letter-spacing: -1px;
+
     margin-bottom: 15px;
 }
 
 .work-description p {
+    max-width: 750px;
+
     font-size: 16px;
     font-weight: 400;
     line-height: 1.8;
-    color: var(--cream);
-    opacity: 0.8;
-    max-width: 750px;
+
+    color: var(--muted-text);
 }
 
 .project-details {
     display: flex;
     flex-wrap: wrap;
+
     gap: 25px;
+
     margin-bottom: 20px;
 }
 
 .project-details span {
     font-size: 12px;
-    color: var(--orange);
     letter-spacing: 1.5px;
     text-transform: uppercase;
-}
 
-
-/* CONTACT INVITATION */
-
-.work-contact {
-    text-align: center;
-    padding: 70px 0 40px;
-    border-top: 1px solid rgba(241, 230, 216, 0.15);
-}
-
-.work-contact h2 {
-    font-size: clamp(30px, 4vw, 55px);
-    font-weight: 400;
-    letter-spacing: -1.5px;
-    margin-bottom: 15px;
-}
-
-.work-contact h2 span {
     color: var(--orange);
 }
 
-.work-contact p {
-    font-size: 15px;
-    opacity: 0.8;
+
+/* =====================================================
+   12. ABOUT ME PAGE
+   ===================================================== */
+
+.about-intro {
+    margin-bottom: 60px;
+}
+
+
+/* TWO-COLUMN BIOGRAPHY LAYOUT */
+
+.about-profile {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 0.85fr);
+
+    align-items: center;
+
+    gap: 8%;
+
+    padding-bottom: 80px;
+}
+
+
+/* BIOGRAPHY LABEL */
+
+.about-label {
+    color: var(--orange);
+
+    font-family: var(--main-font);
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+}
+
+
+/* BIOGRAPHY HEADING */
+
+.about-biography h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 400;
+
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
     margin-bottom: 30px;
 }
 
+
+/* BIOGRAPHY PARAGRAPHS */
+
+.about-biography > p:not(.about-label) {
+    max-width: 650px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: var(--muted-text);
+
+    margin-bottom: 22px;
+}
+
+
+/* PERSONAL PHOTOGRAPH */
+
+.about-photo {
+    width: 100%;
+
+    overflow: hidden;
+}
+
+.about-photo img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: cover;
+}
+
+
+/* TEMPORARY PHOTO PLACEHOLDER */
+
+.about-photo-placeholder {
+    width: 100%;
+
+    aspect-ratio: 3 / 4;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--plum);
+
+    border: 1px solid var(--border-color);
+}
+
+.about-photo-placeholder p {
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    color: var(--muted-text);
+}
+
+
+/* =====================================================
+   13. ABOUT ME — CREATIVE SPECIALTIES
+   ===================================================== */
+
+.about-specialties {
+    padding: 65px 0 80px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.about-specialties > h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 400;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 40px;
+}
+
+
+/* SPECIALTY GRID */
+
+.specialty-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* INDIVIDUAL SPECIALTY CARDS */
+
+.specialty-card {
+    padding: 35px 28px;
+
+    background: transparent;
+
+    border: 1px solid rgba(241, 230, 216, 0.2);
+
+    transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.specialty-card:hover {
+    border-color: var(--orange);
+
+    background: rgba(237, 146, 84, 0.04);
+
+    box-shadow:
+        0 0 15px rgba(237, 146, 84, 0.10);
+}
+
+.specialty-number {
+    display: block;
+
+    color: var(--orange);
+
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.specialty-card h3 {
+    font-size: clamp(17px, 1.6vw, 22px);
+    font-weight: 500;
+
+    margin-bottom: 18px;
+}
+
+.specialty-card p {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--muted-text);
+}
+
+
+/* =====================================================
+   14. SHARED CONTACT INVITATIONS
+   ===================================================== */
+
+.work-contact,
+.about-contact {
+    padding: 70px 0 40px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.work-contact h2,
+.about-contact h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 400;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 20px;
+}
+
+.work-contact h2 span,
+.about-contact h2 span {
+    color: var(--orange);
+}
+
+.work-contact p,
+.about-contact p {
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: var(--muted-text);
+}
+
+.work-contact p {
+    margin-bottom: 30px;
+}
+
+
+/* CONTACT TEXT LINK */
+
 .contact-link {
     display: inline-block;
+
     color: var(--orange);
+
     border-bottom: 1px solid var(--orange);
+
     padding-bottom: 8px;
+
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 2px;
+
     transition: color 0.3s ease;
 }
 
@@ -616,22 +925,37 @@ body {
 }
 
 
-/* SOLID PAGE FOOTER */
+/* =====================================================
+   15. INTERIOR PAGE FOOTERS
+   ===================================================== */
 
 .page-footer {
     display: flex;
-    justify-content: space-between;
+
     align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
     background: var(--dark-purple);
+
     padding: 30px 6%;
-    border-top: 1px solid rgba(241, 230, 216, 0.12);
+
+    border-top: 1px solid var(--border-color);
 }
 
 .page-footer p,
 .page-footer a {
     font-size: 11px;
+    font-weight: 400;
+
     letter-spacing: 1px;
+
     color: var(--cream);
+}
+
+.page-footer a {
+    transition: color 0.3s ease;
 }
 
 .page-footer a:hover {
@@ -639,26 +963,197 @@ body {
 }
 
 
-/* MOBILE STYLING */
+/* =====================================================
+   16. ANIMATIONS
+   ===================================================== */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   17. TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .handdrawn-name {
+        width: 70vw;
+    }
+
+    .hero-subheading {
+        gap: 18px;
+        letter-spacing: 1.5px;
+    }
+
+    .about-profile {
+        gap: 5%;
+    }
+
+    .specialty-grid {
+        gap: 15px;
+    }
+
+    .specialty-card {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* =====================================================
+   18. MOBILE NAVIGATION
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .site-header {
+        min-height: 65px;
+        padding: 18px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        padding: 30px 6%;
+
+        background: var(--dark-purple);
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 25px;
+
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .navigation.open {
+        display: flex;
+    }
+
+}
+
+
+/* =====================================================
+   19. MOBILE PAGE RESPONSIVENESS
+   ===================================================== */
 
 @media (max-width: 600px) {
 
-    .work-main {
-        padding: 110px 6% 40px;
+
+    /* HOMEPAGE */
+
+    .home-hero {
+        padding: 40px 6%;
     }
 
-    .work-intro {
-        margin-bottom: 40px;
+    .hero-subheading {
+        font-size: 11px;
+
+        letter-spacing: 0.8px;
+
+        gap: 12px;
+
+        margin-bottom: 8px;
     }
+
+    .handdrawn-name {
+        width: 100%;
+        max-width: none;
+
+        margin-left: -2%;
+    }
+
+    .video-overlay {
+        background: rgba(28, 20, 40, 0.50);
+    }
+
+
+    /* BUTTONS */
+
+    .work-button {
+        font-size: 12px;
+
+        padding: 18px 25px;
+
+        margin-top: 15px;
+
+        letter-spacing: 1.5px;
+    }
+
+
+    /* HOMEPAGE FOOTER */
+
+    .home-footer {
+        padding: 12px 6%;
+    }
+
+    .home-footer p {
+        font-size: 9px;
+    }
+
+
+    /* INTERIOR PAGES */
+
+    .work-main,
+    .about-main,
+    .contact-main {
+        padding: 45px 6% 40px;
+    }
+
+
+    /* PAGE TITLES */
 
     .page-title {
         letter-spacing: -2px;
     }
 
+    .handdrawn-page-title {
+        width: 300px;
+
+        margin-top: -25px;
+        margin-bottom: -20px;
+        margin-left: -11px;
+    }
+
     .page-subheading {
         font-size: 10px;
+
         gap: 12px;
+
         letter-spacing: 1px;
+    }
+
+
+    /* MY WORK PAGE */
+
+    .work-intro {
+        margin-bottom: 40px;
     }
 
     .work-section {
@@ -681,308 +1176,8 @@ body {
         font-size: 12px;
     }
 
-    .work-contact {
-        padding: 45px 0 25px;
-    }
 
-    .page-footer {
-        padding: 25px 6%;
-    }
-
-    .page-footer p,
-    .page-footer a {
-        font-size: 9px;
-    }
-
-}
-
-/* ========================================
-   HOMEPAGE — MY WORK BUTTON
-   ======================================== */
-
-.work-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--cream);
-    background: transparent;
-
-    border: 1px solid var(--cream);
-    border-radius: 0;
-
-    padding: 22px 38px;
-    margin-top: 25px;
-
-    cursor: pointer;
-
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-/* ORANGE HOVER EFFECT */
-
-.work-button:hover,
-.work-button:focus-visible {
-    color: var(--orange);
-    border-color: var(--orange);
-
-    background-color: rgba(237, 146, 84, 0.08);
-
-    box-shadow:
-        0 0 15px rgba(237, 146, 84, 0.25),
-        inset 0 0 10px rgba(237, 146, 84, 0.08);
-}
-
-
-/* MOBILE BUTTON STYLING */
-
-@media (max-width: 600px) {
-
-    .work-button {
-        font-size: 12px;
-        padding: 18px 25px;
-        margin-top: 15px;
-        letter-spacing: 1.5px;
-    }
-
-
-/* ========================================
-   ABOUT ME PAGE
-   ======================================== */
-
-.about-page {
-    background: var(--dark-purple);
-    min-height: 100svh;
-}
-
-
-/* SOLID NAVIGATION RIBBON */
-
-.about-page .site-header {
-    background: var(--dark-purple);
-    backdrop-filter: none;
-}
-
-
-/* MAIN PAGE CONTAINER */
-
-.about-main {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 150px 7% 60px;
-}
-
-
-/* PAGE TITLE */
-
-.about-intro {
-    margin-bottom: 60px;
-}
-
-
-/* PERSONAL BIOGRAPHY LAYOUT */
-
-.about-profile {
-    display: grid;
-    grid-template-columns: 1fr 0.85fr;
-    align-items: center;
-    gap: 8%;
-    padding-bottom: 80px;
-}
-
-
-/* BIOGRAPHY TEXT */
-
-.about-label {
-    color: var(--orange);
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.about-biography h2 {
-    font-size: clamp(30px, 4vw, 55px);
-    font-weight: 400;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-    margin-bottom: 30px;
-}
-
-.about-biography > p:not(.about-label) {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.9;
-    color: var(--cream);
-    opacity: 0.85;
-    margin-bottom: 22px;
-    max-width: 650px;
-}
-
-
-/* PERSONAL PHOTOGRAPH */
-
-.about-photo {
-    width: 100%;
-    overflow: hidden;
-}
-
-.about-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-}
-
-
-/* TEMPORARY PHOTO PLACEHOLDER */
-
-.about-photo-placeholder {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--plum);
-    border: 1px solid rgba(241, 230, 216, 0.15);
-}
-
-.about-photo-placeholder p {
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: var(--cream);
-    opacity: 0.7;
-}
-
-
-/* CREATIVE SPECIALTIES */
-
-.about-specialties {
-    padding: 65px 0 80px;
-    border-top: 1px solid rgba(241, 230, 216, 0.15);
-}
-
-.about-specialties > h2 {
-    font-size: clamp(30px, 4vw, 45px);
-    font-weight: 400;
-    letter-spacing: -1px;
-    margin-bottom: 40px;
-}
-
-.specialty-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-
-/* SPECIALTY CARDS */
-
-.specialty-card {
-    padding: 35px 28px;
-    background: transparent;
-    border: 1px solid rgba(241, 230, 216, 0.2);
-
-    transition:
-        border-color 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.specialty-card:hover {
-    border-color: var(--orange);
-    background: rgba(237, 146, 84, 0.04);
-    box-shadow: 0 0 15px rgba(237, 146, 84, 0.10);
-}
-
-.specialty-number {
-    display: block;
-    color: var(--orange);
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-}
-
-.specialty-card h3 {
-    font-size: clamp(17px, 1.6vw, 22px);
-    font-weight: 500;
-    margin-bottom: 18px;
-}
-
-.specialty-card p {
-    color: var(--cream);
-    opacity: 0.8;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-
-/* CONTACT SECTION */
-
-.about-contact {
-    padding: 70px 0 40px;
-    text-align: center;
-    border-top: 1px solid rgba(241, 230, 216, 0.15);
-}
-
-.about-contact h2 {
-    font-size: clamp(30px, 4vw, 55px);
-    font-weight: 400;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-}
-
-.about-contact h2 span {
-    color: var(--orange);
-}
-
-.about-contact p {
-    font-size: 15px;
-    line-height: 1.7;
-    opacity: 0.8;
-}
-
-
-/* TABLET STYLING */
-
-@media (max-width: 900px) {
-
-    .about-profile {
-        gap: 5%;
-    }
-
-    .specialty-grid {
-        gap: 15px;
-    }
-
-    .specialty-card {
-        padding: 25px 20px;
-    }
-
-}
-
-
-/* MOBILE STYLING */
-
-@media (max-width: 600px) {
-
-    .about-main {
-        padding: 110px 6% 40px;
-    }
+    /* ABOUT ME PAGE */
 
     .about-intro {
         margin-bottom: 35px;
@@ -990,7 +1185,9 @@ body {
 
     .about-profile {
         grid-template-columns: 1fr;
+
         gap: 40px;
+
         padding-bottom: 50px;
     }
 
@@ -1006,8 +1203,12 @@ body {
         max-width: 450px;
     }
 
+
+    /* CREATIVE SPECIALTIES */
+
     .specialty-grid {
         grid-template-columns: 1fr;
+
         gap: 20px;
     }
 
@@ -1019,13 +1220,49 @@ body {
         padding: 30px;
     }
 
+
+    /* CONTACT INVITATIONS */
+
+    .work-contact,
     .about-contact {
         padding: 45px 0 25px;
+    }
+
+
+    /* PAGE FOOTERS */
+
+    .page-footer {
+        padding: 25px 6%;
+    }
+
+    .page-footer p,
+    .page-footer a {
+        font-size: 9px;
     }
 
 }
 
 
+/* =====================================================
+   20. ACCESSIBILITY — REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
 }
 
 
+/* =====================================================
+   END OF MASTER STYLESHEET
+   ===================================================== */
