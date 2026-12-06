@@ -107,21 +107,16 @@ img {
 /* HOME LOGO */
 
 .logo {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -2px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--cream);
     transition: color 0.3s ease;
-}
-
-.logo span {
-    color: var(--orange);
-    margin-left: 4px;
 }
 
 .logo:hover {
     color: var(--orange);
 }
-
 
 /* NAVIGATION LINKS */
 
