@@ -696,3 +696,66 @@ body {
 
 }
 
+/* ========================================
+   HOMEPAGE — MY WORK BUTTON
+   ======================================== */
+
+.work-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--cream);
+    background: transparent;
+
+    border: 1px solid var(--cream);
+    border-radius: 0;
+
+    padding: 22px 38px;
+    margin-top: 25px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ORANGE HOVER EFFECT */
+
+.work-button:hover,
+.work-button:focus-visible {
+    color: var(--orange);
+    border-color: var(--orange);
+
+    background-color: rgba(237, 146, 84, 0.08);
+
+    box-shadow:
+        0 0 15px rgba(237, 146, 84, 0.25),
+        inset 0 0 10px rgba(237, 146, 84, 0.08);
+}
+
+
+/* MOBILE BUTTON STYLING */
+
+@media (max-width: 600px) {
+
+    .work-button {
+        font-size: 12px;
+        padding: 18px 25px;
+        margin-top: 15px;
+        letter-spacing: 1.5px;
+    }
+
+}
+
+
