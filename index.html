@@ -1,26 +1,143 @@
 
-<!-- HOMEPAGE TITLE -->
+<!DOCTYPE html>
+<html lang="en">
 
-<main class="home-hero">
+<head>
 
-    <div class="hero-content">
+    <meta charset="UTF-8">
 
-        <p class="hero-subheading">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-            <span>Cinematography</span>
-            <span>Editing</span>
-            <span>Production</span>
+    <title>Mayson McQueeney | Cinematography, Editing & Production</title>
 
-        </p>
+    <meta name="description"
+          content="The official creative portfolio of Mayson McQueeney, showcasing cinematography, editing, and video production.">
 
-        <h1 class="hero-name">
+    <meta name="theme-color" content="#1C1428">
 
-            <img src="textdrawings/name.png"
-             alt="Mayson McQueeney"
-             class="handdrawn-name">
+    <!-- STYLESHEET -->
 
-         </h1>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="homepage">
+
+
+    <!-- BACKGROUND SHOWREEL -->
+
+    <div class="video-background">
+
+        <video id="background-reel"
+               autoplay
+               muted
+               loop
+               playsinline
+               preload="metadata"
+               aria-hidden="true">
+
+            <source src="videos/reel.mp4" type="video/mp4">
+
+        </video>
+
+        <div class="video-overlay"></div>
 
     </div>
 
-</main>
+
+    <!-- NAVIGATION RIBBON -->
+
+    <header class="site-header">
+
+        <a href="index.html"
+           class="logo"
+           aria-label="Mayson McQueeney Home">
+
+            MM<span>✳</span>
+
+        </a>
+
+        <button class="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="main-nav">
+
+            ☰
+
+        </button>
+
+        <nav class="navigation" id="main-nav">
+
+            <a href="work.html">My Work</a>
+
+            <a href="about.html">About Me</a>
+
+            <a href="contact.html">Contact Me</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HOMEPAGE TITLE -->
+
+    <main class="home-hero">
+
+        <div class="hero-content">
+
+            <p class="hero-subheading">
+
+                <span>Cinematography</span>
+                <span>Editing</span>
+                <span>Production</span>
+
+            </p>
+
+            <h1 class="hero-name">
+
+                <img src="textdrawings/name.png"
+                     alt="Mayson McQueeney"
+                     class="handdrawn-name">
+
+            </h1>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer">
+
+        <p>© 2026 Mayson McQueeney</p>
+
+        <button id="video-toggle"
+                class="video-toggle"
+                aria-label="Pause background video">
+
+            <span id="video-icon">Ⅱ</span>
+
+        </button>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
