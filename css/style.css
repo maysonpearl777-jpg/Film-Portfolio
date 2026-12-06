@@ -1,0 +1,400 @@
+
+/* ========================================
+   MAYSON MCQUEENEY — CREATIVE PORTFOLIO
+   ======================================== */
+
+
+/* COLOR PALETTE */
+
+:root {
+    --dark-purple: #1C1428;
+    --plum: #30203F;
+    --dusty-purple: #60466F;
+    --orange: #ED9254;
+    --cream: #F1E6D8;
+}
+
+
+/* GLOBAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-purple);
+    color: var(--cream);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.homepage {
+    min-height: 100svh;
+    overflow-x: hidden;
+}
+
+
+/* BACKGROUND SHOWREEL */
+
+.video-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+    background-color: var(--dark-purple);
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(28, 20, 40, 0.70) 0%,
+        rgba(28, 20, 40, 0.35) 55%,
+        rgba(28, 20, 40, 0.15) 100%
+    );
+}
+
+
+/* NAVIGATION RIBBON */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 80px;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(28, 20, 40, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(241, 230, 216, 0.12);
+    z-index: 100;
+}
+
+
+/* HOME LOGO */
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    transition: color 0.3s ease;
+}
+
+.logo span {
+    color: var(--orange);
+    margin-left: 4px;
+}
+
+.logo:hover {
+    color: var(--orange);
+}
+
+
+/* NAVIGATION LINKS */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.navigation a {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--orange);
+}
+
+
+/* HANDCRAFTED NAVIGATION UNDERLINE */
+
+.navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--orange);
+    border-radius: 40% 60% 30% 70%;
+    transform: scaleX(0) rotate(-2deg);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.navigation a:hover::after,
+.navigation a.active::after {
+    transform: scaleX(1) rotate(-2deg);
+}
+
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 25px;
+}
+
+
+/* HOMEPAGE HERO */
+
+.home-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 120px 7% 100px;
+}
+
+.hero-content {
+    width: 100%;
+    text-align: left;
+    animation: fadeIn 1.2s ease both;
+}
+
+
+/* CINEMATOGRAPHY EDITING PRODUCTION */
+
+.hero-subheading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: clamp(12px, 1.2vw, 18px);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 12px;
+}
+
+
+/* HAND-DRAWN NAME */
+
+.hero-name {
+    margin: 0;
+    padding: 0;
+}
+
+.handdrawn-name {
+    display: block;
+    width: 55vw;
+    max-width: 950px;
+    height: auto;
+    object-fit: contain;
+    margin-left: -2.2%;
+}
+
+
+/* DECORATIVE STAR */
+
+.decorative-star {
+    display: none;
+}
+
+
+/* HOMEPAGE FOOTER */
+
+.home-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+.home-footer p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--cream);
+    opacity: 0.7;
+}
+
+
+/* VIDEO PAUSE BUTTON */
+
+.video-toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--cream);
+    border-radius: 50%;
+    background: rgba(28, 20, 40, 0.35);
+    color: var(--cream);
+    font-size: 17px;
+    transition: all 0.3s ease;
+}
+
+.video-toggle:hover {
+    color: var(--dark-purple);
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+
+/* ENTRANCE ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* TABLET STYLING */
+
+@media (max-width: 1000px) {
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .handdrawn-name {
+        width: 70vw;
+    }
+
+    .hero-subheading {
+        gap: 18px;
+        letter-spacing: 1.5px;
+    }
+
+}
+
+
+/* MOBILE STYLING */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        min-height: 65px;
+        padding: 18px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 30px;
+        background: var(--dark-purple);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .navigation.open {
+        display: flex;
+    }
+
+    .home-hero {
+        padding: 100px 6% 80px;
+    }
+
+    .hero-subheading {
+        font-size: 11px;
+        letter-spacing: 0.8px;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .handdrawn-name {
+        width: 100%;
+        max-width: none;
+        margin-left: -2%;
+    }
+
+    .video-overlay {
+        background: rgba(28, 20, 40, 0.50);
+    }
+
+    .home-footer {
+        padding: 20px 6%;
+    }
+
+    .home-footer p {
+        font-size: 9px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
