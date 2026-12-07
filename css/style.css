@@ -61,6 +61,10 @@ img {
     max-width: 100%;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 ::selection {
     background: var(--orange);
     color: var(--dark-purple);
@@ -102,8 +106,10 @@ button:focus-visible {
     font-family: var(--main-font);
     font-size: 14px;
     font-weight: 400;
+
     letter-spacing: 2px;
     text-transform: uppercase;
+
     color: var(--cream);
 
     transition: color 0.3s ease;
@@ -128,10 +134,12 @@ button:focus-visible {
     font-family: var(--main-font);
     font-size: 14px;
     font-weight: 400;
+
     letter-spacing: 2px;
     text-transform: uppercase;
 
     color: var(--cream);
+
     padding: 6px 0;
 
     transition: color 0.3s ease;
@@ -156,6 +164,7 @@ button:focus-visible {
     height: 2px;
 
     background: var(--orange);
+
     border-radius: 40% 60% 30% 70%;
 
     transform: scaleX(0) rotate(-2deg);
@@ -175,7 +184,7 @@ button:focus-visible {
 .menu-toggle {
     display: none;
 
-    background: none;
+    background: transparent;
     border: none;
 
     color: var(--cream);
@@ -274,6 +283,7 @@ button:focus-visible {
     justify-content: flex-start;
 
     min-height: 0;
+
     padding: 40px 7%;
 
     z-index: 2;
@@ -281,6 +291,7 @@ button:focus-visible {
 
 .hero-content {
     width: 100%;
+
     text-align: left;
 
     animation: fadeIn 1.2s ease both;
@@ -326,9 +337,6 @@ button:focus-visible {
 
     margin-left: -2.2%;
 }
-
-
-/* UNUSED DECORATIVE ELEMENTS */
 
 .decorative-star {
     display: none;
@@ -403,6 +411,7 @@ button:focus-visible {
     align-items: center;
 
     width: 100%;
+
     padding: 15px 6%;
 
     background: var(--dark-purple);
@@ -415,6 +424,7 @@ button:focus-visible {
 .home-footer p {
     font-size: 11px;
     font-weight: 400;
+
     letter-spacing: 1px;
 
     color: var(--muted-text);
@@ -478,12 +488,13 @@ button:focus-visible {
     max-width: 1400px;
 
     margin: 0 auto;
+
     padding: 70px 7% 60px;
 }
 
 
 /* =====================================================
-   10. PAGE TITLES
+   10. HAND-DRAWN PAGE TITLES
    ===================================================== */
 
 .page-title {
@@ -502,9 +513,6 @@ button:focus-visible {
     color: var(--orange);
 }
 
-
-/* HAND-DRAWN PAGE HEADINGS */
-
 .handdrawn-page-title {
     display: block;
 
@@ -518,12 +526,10 @@ button:focus-visible {
     margin-left: -18px;
 }
 
-
-/* PAGE SUBHEADINGS */
-
 .page-subheading {
     display: flex;
     flex-wrap: wrap;
+
     gap: 28px;
 
     font-family: var(--main-font);
@@ -545,21 +551,24 @@ button:focus-visible {
     margin-bottom: 65px;
 }
 
-
-/* PORTFOLIO SECTIONS */
-
 .work-section {
     padding: 35px 0 65px;
+
     margin-bottom: 25px;
 
     border-top: 1px solid var(--border-color);
 }
 
+
+/* FEATURED PROJECT LABEL */
+
 .work-label {
     color: var(--orange);
 
+    font-family: var(--main-font);
     font-size: 12px;
     font-weight: 400;
+
     letter-spacing: 2px;
     text-transform: uppercase;
 
@@ -567,19 +576,76 @@ button:focus-visible {
 }
 
 
-/* VIDEO PLAYER */
+/* =====================================================
+   12. FEATURED PROJECT — PULL CORD
+   ===================================================== */
+
+.featured-project {
+    padding-top: 35px;
+}
+
+
+/* PROJECT TITLE */
+
+.featured-project .featured-project-title {
+    font-family: var(--main-font);
+
+    font-size: clamp(44px, 5vw, 76px);
+    font-weight: 400;
+
+    letter-spacing: -2px;
+    line-height: 1.15;
+
+    color: var(--cream);
+
+    margin-top: 10px;
+    margin-bottom: 28px;
+}
+
+
+/* PROJECT DETAILS */
+
+.project-details {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    margin-bottom: 35px;
+}
+
+.project-details span {
+    font-family: var(--main-font);
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: var(--orange);
+}
+
+
+/* =====================================================
+   13. PORTFOLIO VIDEO PLAYER
+   ===================================================== */
 
 .portfolio-video {
-    width: 100%;
+    position: relative;
 
+    width: 100%;
     aspect-ratio: 16 / 9;
 
     background: #100C17;
+
     overflow: hidden;
 }
 
 .portfolio-video video,
 .portfolio-video iframe {
+    position: absolute;
+    inset: 0;
+
     display: block;
 
     width: 100%;
@@ -591,45 +657,16 @@ button:focus-visible {
 }
 
 
-/* FEATURED PROJECT PLACEHOLDER */
-
-.project-placeholder {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 20px;
-
-    background: var(--plum);
-    color: var(--cream);
-
-    border: 1px solid var(--border-color);
-}
-
-.project-placeholder span {
-    font-size: 35px;
-    color: var(--orange);
-}
-
-.project-placeholder p {
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 1px;
-}
-
-
-/* PROJECT INFORMATION */
+/* =====================================================
+   14. ABOUT THE PROJECT
+   ===================================================== */
 
 .work-description {
     margin-top: 30px;
 }
 
 .work-description h2 {
+    font-family: var(--main-font);
     font-size: clamp(25px, 3vw, 42px);
     font-weight: 500;
 
@@ -648,26 +685,94 @@ button:focus-visible {
     color: var(--muted-text);
 }
 
-.project-details {
-    display: flex;
-    flex-wrap: wrap;
 
-    gap: 25px;
+/* FEATURED PROJECT DESCRIPTION */
 
-    margin-bottom: 20px;
+.featured-project .work-description {
+    margin-top: 65px;
+
+    padding-top: 10px;
 }
 
-.project-details span {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
 
+/* ORANGE ACCENT LINE */
+
+.featured-project .work-description::before {
+    content: '';
+
+    display: block;
+
+    width: 55px;
+    height: 2px;
+
+    background: var(--orange);
+
+    margin-bottom: 25px;
+}
+
+
+/* ABOUT THE PROJECT HEADING */
+
+.featured-project .work-description h2 {
+    font-family: var(--main-font);
+
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 400;
+
+    letter-spacing: -1.5px;
+    line-height: 1.3;
+
+    color: var(--cream);
+
+    margin-bottom: 30px;
+}
+
+
+/* ORANGE PERIOD */
+
+.featured-project .work-description h2 span {
     color: var(--orange);
 }
 
 
+/* PROJECT STORY */
+
+.featured-project .project-story {
+    max-width: 900px;
+
+    padding: 0;
+
+    border: none;
+}
+
+.featured-project .project-story p {
+    max-width: 100%;
+
+    font-family: var(--main-font);
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: var(--muted-text);
+
+    margin-bottom: 25px;
+}
+
+.featured-project .project-story p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* HIDE OLD CREATIVE PROCESS LABEL */
+
+.featured-project .project-intro-label {
+    display: none;
+}
+
+
 /* =====================================================
-   12. ABOUT ME PAGE
+   15. ABOUT ME PAGE
    ===================================================== */
 
 .about-intro {
@@ -755,7 +860,7 @@ button:focus-visible {
 }
 
 
-/* TEMPORARY PHOTO PLACEHOLDER */
+/* OPTIONAL PHOTO PLACEHOLDER */
 
 .about-photo-placeholder {
     width: 100%;
@@ -773,6 +878,7 @@ button:focus-visible {
 
 .about-photo-placeholder p {
     font-size: 13px;
+
     letter-spacing: 1px;
 
     color: var(--muted-text);
@@ -780,7 +886,7 @@ button:focus-visible {
 
 
 /* =====================================================
-   13. ABOUT ME — CREATIVE SPECIALTIES
+   16. ABOUT ME — CREATIVE SPECIALTIES
    ===================================================== */
 
 .about-specialties {
@@ -811,7 +917,7 @@ button:focus-visible {
 }
 
 
-/* INDIVIDUAL SPECIALTY CARDS */
+/* SPECIALTY CARDS */
 
 .specialty-card {
     padding: 35px 28px;
@@ -862,7 +968,7 @@ button:focus-visible {
 
 
 /* =====================================================
-   14. SHARED CONTACT INVITATIONS
+   17. SHARED CONTACT INVITATIONS
    ===================================================== */
 
 .work-contact,
@@ -926,345 +1032,7 @@ button:focus-visible {
 
 
 /* =====================================================
-   15. INTERIOR PAGE FOOTERS
-   ===================================================== */
-
-.page-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-
-    background: var(--dark-purple);
-
-    padding: 30px 6%;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.page-footer p,
-.page-footer a {
-    font-size: 11px;
-    font-weight: 400;
-
-    letter-spacing: 1px;
-
-    color: var(--cream);
-}
-
-.page-footer a {
-    transition: color 0.3s ease;
-}
-
-.page-footer a:hover {
-    color: var(--orange);
-}
-
-
-/* =====================================================
-   16. ANIMATIONS
-   ===================================================== */
-
-@keyframes fadeIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-
-/* =====================================================
-   17. TABLET RESPONSIVENESS
-   ===================================================== */
-
-@media (max-width: 1000px) {
-
-    .navigation {
-        gap: 25px;
-    }
-
-    .handdrawn-name {
-        width: 70vw;
-    }
-
-    .hero-subheading {
-        gap: 18px;
-        letter-spacing: 1.5px;
-    }
-
-    .about-profile {
-        gap: 5%;
-    }
-
-    .specialty-grid {
-        gap: 15px;
-    }
-
-    .specialty-card {
-        padding: 25px 20px;
-    }
-
-}
-
-
-/* =====================================================
-   18. MOBILE NAVIGATION
-   ===================================================== */
-
-@media (max-width: 760px) {
-
-    .site-header {
-        min-height: 65px;
-        padding: 18px 6%;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .navigation {
-        display: none;
-
-        position: absolute;
-
-        top: 100%;
-        left: 0;
-
-        width: 100%;
-        padding: 30px 6%;
-
-        background: var(--dark-purple);
-
-        flex-direction: column;
-        align-items: flex-start;
-
-        gap: 25px;
-
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .navigation.open {
-        display: flex;
-    }
-
-}
-
-
-/* =====================================================
-   19. MOBILE PAGE RESPONSIVENESS
-   ===================================================== */
-
-@media (max-width: 600px) {
-
-
-    /* HOMEPAGE */
-
-    .home-hero {
-        padding: 40px 6%;
-    }
-
-    .hero-subheading {
-        font-size: 11px;
-
-        letter-spacing: 0.8px;
-
-        gap: 12px;
-
-        margin-bottom: 8px;
-    }
-
-    .handdrawn-name {
-        width: 100%;
-        max-width: none;
-
-        margin-left: -2%;
-    }
-
-    .video-overlay {
-        background: rgba(28, 20, 40, 0.50);
-    }
-
-
-    /* BUTTONS */
-
-    .work-button {
-        font-size: 12px;
-
-        padding: 18px 25px;
-
-        margin-top: 15px;
-
-        letter-spacing: 1.5px;
-    }
-
-
-    /* HOMEPAGE FOOTER */
-
-    .home-footer {
-        padding: 12px 6%;
-    }
-
-    .home-footer p {
-        font-size: 9px;
-    }
-
-
-    /* INTERIOR PAGES */
-
-    .work-main,
-    .about-main,
-    .contact-main {
-        padding: 45px 6% 40px;
-    }
-
-
-    /* PAGE TITLES */
-
-    .page-title {
-        letter-spacing: -2px;
-    }
-
-    .handdrawn-page-title {
-        width: 300px;
-
-        margin-top: -25px;
-        margin-bottom: -20px;
-        margin-left: -11px;
-    }
-
-    .page-subheading {
-        font-size: 10px;
-
-        gap: 12px;
-
-        letter-spacing: 1px;
-    }
-
-
-    /* MY WORK PAGE */
-
-    .work-intro {
-        margin-bottom: 40px;
-    }
-
-    .work-section {
-        padding: 25px 0 40px;
-    }
-
-    .work-description {
-        margin-top: 20px;
-    }
-
-    .work-description p {
-        font-size: 14px;
-    }
-
-    .project-details {
-        gap: 15px;
-    }
-
-    .project-placeholder p {
-        font-size: 12px;
-    }
-
-
-    /* ABOUT ME PAGE */
-
-    .about-intro {
-        margin-bottom: 35px;
-    }
-
-    .about-profile {
-        grid-template-columns: 1fr;
-
-        gap: 40px;
-
-        padding-bottom: 50px;
-    }
-
-    .about-biography h2 {
-        margin-bottom: 20px;
-    }
-
-    .about-biography > p:not(.about-label) {
-        font-size: 14px;
-    }
-
-    .about-photo {
-        max-width: 450px;
-    }
-
-
-    /* CREATIVE SPECIALTIES */
-
-    .specialty-grid {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-    }
-
-    .about-specialties {
-        padding: 40px 0 50px;
-    }
-
-    .specialty-card {
-        padding: 30px;
-    }
-
-
-    /* CONTACT INVITATIONS */
-
-    .work-contact,
-    .about-contact {
-        padding: 45px 0 25px;
-    }
-
-
-    /* PAGE FOOTERS */
-
-    .page-footer {
-        padding: 25px 6%;
-    }
-
-    .page-footer p,
-    .page-footer a {
-        font-size: 9px;
-    }
-
-}
-
-
-/* =====================================================
-   20. ACCESSIBILITY — REDUCED MOTION
-   ===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
-}
-
-
-/* =====================================================
-   21. CONTACT ME PAGE
+   18. CONTACT ME PAGE
    ===================================================== */
 
 .contact-intro {
@@ -1320,6 +1088,8 @@ button:focus-visible {
 }
 
 .contact-description {
+    max-width: 550px;
+
     font-size: 16px;
     font-weight: 400;
 
@@ -1328,8 +1098,6 @@ button:focus-visible {
     color: var(--muted-text);
 
     margin-bottom: 22px;
-
-    max-width: 550px;
 }
 
 
@@ -1396,7 +1164,7 @@ button:focus-visible {
 }
 
 
-/* OPTIONAL HAND-DRAWN ILLUSTRATION */
+/* HAND-DRAWN ILLUSTRATION */
 
 .contact-drawing {
     display: block;
@@ -1411,7 +1179,7 @@ button:focus-visible {
 
 
 /* =====================================================
-   22. CONTACT FORM
+   19. CONTACT FORM
    ===================================================== */
 
 .contact-form-container {
@@ -1426,7 +1194,7 @@ button:focus-visible {
 }
 
 
-/* INDIVIDUAL FORM FIELDS */
+/* FORM FIELDS */
 
 .form-group {
     display: flex;
@@ -1502,6 +1270,7 @@ button:focus-visible {
 
 .form-group textarea {
     min-height: 180px;
+
     resize: vertical;
 }
 
@@ -1510,23 +1279,28 @@ button:focus-visible {
 
 .contact-form .work-button {
     width: 100%;
+
     margin-top: 5px;
 }
 
 .contact-form .work-button:disabled {
     opacity: 0.5;
-    cursor: not-allowed;
+
+    cursor: wait;
 }
 
 .contact-form .work-button:disabled:hover {
     color: var(--cream);
+
     border-color: var(--cream);
+
     background: transparent;
+
     box-shadow: none;
 }
 
 
-/* FORM STATUS TEXT */
+/* PRIVACY NOTE */
 
 .form-note {
     font-size: 12px;
@@ -1540,62 +1314,8 @@ button:focus-visible {
 
 
 /* =====================================================
-   23. CONTACT PAGE RESPONSIVENESS
+   20. CONTACT FORM CONFIRMATION
    ===================================================== */
-
-@media (max-width: 900px) {
-
-    .contact-layout {
-        gap: 6%;
-    }
-
-}
-
-@media (max-width: 760px) {
-
-    .contact-layout {
-        grid-template-columns: 1fr;
-
-        gap: 50px;
-
-        padding-bottom: 30px;
-    }
-
-    .contact-intro {
-        margin-bottom: 35px;
-    }
-
-    .contact-information h2 {
-        margin-bottom: 20px;
-    }
-
-    .contact-description {
-        font-size: 14px;
-    }
-
-    .contact-form {
-        gap: 20px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-        font-size: 16px;
-        padding: 16px;
-    }
-
-    .contact-drawing {
-        width: 160px;
-    }
-
-}
-
-
-/* =====================================================
-   24. CONTACT FORM CONFIRMATION
-   ===================================================== */
-
-
-/* HIDE INACTIVE FORM SECTIONS */
 
 .contact-form[hidden],
 .form-success[hidden] {
@@ -1608,6 +1328,7 @@ button:focus-visible {
 .form-success {
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
@@ -1626,7 +1347,7 @@ button:focus-visible {
 }
 
 
-/* HANDCRAFTED SUCCESS DRAWING */
+/* HAND-DRAWN SUCCESS GRAPHIC */
 
 .success-drawing {
     display: block;
@@ -1667,20 +1388,11 @@ button:focus-visible {
     animation: drawSuccess 0.5s ease 0.6s forwards;
 }
 
-@keyframes drawSuccess {
 
-    to {
-        stroke-dashoffset: 0;
-    }
-
-}
-
-
-/* SMALL ORANGE LABEL */
+/* SUCCESS LABEL */
 
 .form-success .success-label {
-    font-family: 'Inter', sans-serif;
-
+    font-family: var(--main-font);
     font-size: 11px;
     font-weight: 400;
 
@@ -1696,7 +1408,7 @@ button:focus-visible {
 /* CONFIRMATION HEADING */
 
 .form-success h2 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--main-font);
 
     font-size: clamp(26px, 3vw, 38px);
     font-weight: 400;
@@ -1709,20 +1421,23 @@ button:focus-visible {
     margin-bottom: 20px;
 }
 
+.form-success h2 span {
+    color: var(--orange);
+}
+
 
 /* CONFIRMATION DESCRIPTION */
 
 .form-success .success-description {
-    font-family: 'Inter', sans-serif;
+    max-width: 340px;
 
+    font-family: var(--main-font);
     font-size: 15px;
     font-weight: 400;
 
     line-height: 1.8;
 
     color: var(--muted-text);
-
-    max-width: 340px;
 
     margin-bottom: 20px;
 }
@@ -1732,6 +1447,7 @@ button:focus-visible {
 
 .form-success .work-button {
     margin-top: 15px;
+
     padding: 20px 30px;
 }
 
@@ -1744,12 +1460,13 @@ button:focus-visible {
     appearance: none;
 
     background: transparent;
+
     border: none;
     border-radius: 0;
 
     color: var(--cream);
 
-    font-family: 'Inter', sans-serif;
+    font-family: var(--main-font);
     font-size: 12px;
     font-weight: 400;
 
@@ -1775,8 +1492,11 @@ button:focus-visible {
 
 .form-status {
     font-size: 13px;
+
     line-height: 1.7;
+
     text-align: center;
+
     color: var(--cream);
 }
 
@@ -1786,26 +1506,418 @@ button:focus-visible {
 
 .form-status.error {
     color: var(--orange);
+
     padding: 15px;
+
     border: 1px solid var(--orange);
+
     background: rgba(237, 146, 84, 0.05);
 }
 
 
-/* SUBMISSION LOADING STATE */
+/* =====================================================
+   21. INTERIOR PAGE FOOTERS
+   ===================================================== */
 
-.contact-form .work-button:disabled {
-    opacity: 0.5;
-    cursor: wait;
+.page-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    background: var(--dark-purple);
+
+    padding: 30px 6%;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.page-footer p,
+.page-footer a {
+    font-size: 11px;
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    color: var(--cream);
+}
+
+.page-footer a {
+    transition: color 0.3s ease;
+}
+
+.page-footer a:hover {
+    color: var(--orange);
 }
 
 
-/* MOBILE RESPONSIVENESS */
+/* =====================================================
+   22. WEBSITE ANIMATIONS
+   ===================================================== */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes drawSuccess {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+
+/* =====================================================
+   23. TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .handdrawn-name {
+        width: 70vw;
+    }
+
+    .hero-subheading {
+        gap: 18px;
+        letter-spacing: 1.5px;
+    }
+
+    .about-profile {
+        gap: 5%;
+    }
+
+    .specialty-grid {
+        gap: 15px;
+    }
+
+    .specialty-card {
+        padding: 25px 20px;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .contact-layout {
+        gap: 6%;
+    }
+
+}
+
+
+/* =====================================================
+   24. MOBILE NAVIGATION AND CONTACT LAYOUT
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .site-header {
+        min-height: 65px;
+
+        padding: 18px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        padding: 30px 6%;
+
+        background: var(--dark-purple);
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 25px;
+
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .navigation.open {
+        display: flex;
+    }
+
+
+    /* CONTACT PAGE */
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+        padding-bottom: 30px;
+    }
+
+    .contact-intro {
+        margin-bottom: 35px;
+    }
+
+    .contact-information h2 {
+        margin-bottom: 20px;
+    }
+
+    .contact-description {
+        font-size: 14px;
+    }
+
+    .contact-form {
+        gap: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+        padding: 16px;
+    }
+
+    .contact-drawing {
+        width: 160px;
+    }
+
+}
+
+
+/* =====================================================
+   25. MOBILE PAGE RESPONSIVENESS
+   ===================================================== */
 
 @media (max-width: 600px) {
 
+
+    /* HOMEPAGE */
+
+    .home-hero {
+        padding: 40px 6%;
+    }
+
+    .hero-subheading {
+        font-size: 11px;
+
+        letter-spacing: 0.8px;
+
+        gap: 12px;
+
+        margin-bottom: 8px;
+    }
+
+    .handdrawn-name {
+        width: 100%;
+        max-width: none;
+
+        margin-left: -2%;
+    }
+
+    .video-overlay {
+        background: rgba(28, 20, 40, 0.50);
+    }
+
+
+    /* SHARED BUTTONS */
+
+    .work-button {
+        font-size: 12px;
+
+        padding: 18px 25px;
+
+        margin-top: 15px;
+
+        letter-spacing: 1.5px;
+    }
+
+
+    /* HOMEPAGE FOOTER */
+
+    .home-footer {
+        padding: 12px 6%;
+    }
+
+    .home-footer p {
+        font-size: 9px;
+    }
+
+
+    /* INTERIOR PAGES */
+
+    .work-main,
+    .about-main,
+    .contact-main {
+        padding: 45px 6% 40px;
+    }
+
+
+    /* PAGE TITLES */
+
+    .page-title {
+        letter-spacing: -2px;
+    }
+
+    .handdrawn-page-title {
+        width: 300px;
+
+        margin-top: -25px;
+        margin-bottom: -20px;
+        margin-left: -11px;
+    }
+
+    .page-subheading {
+        font-size: 10px;
+
+        gap: 12px;
+
+        letter-spacing: 1px;
+    }
+
+
+    /* MY WORK PAGE */
+
+    .work-intro {
+        margin-bottom: 40px;
+    }
+
+    .work-section {
+        padding: 25px 0 40px;
+    }
+
+
+    /* FEATURED PROJECT TITLE */
+
+    .featured-project .featured-project-title {
+        font-size: 44px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 20px;
+    }
+
+    .project-details {
+        gap: 15px;
+
+        margin-bottom: 25px;
+    }
+
+    .project-details span {
+        font-size: 11px;
+    }
+
+
+    /* PROJECT DESCRIPTION */
+
+    .work-description {
+        margin-top: 20px;
+    }
+
+    .work-description p {
+        font-size: 14px;
+    }
+
+    .featured-project .work-description {
+        margin-top: 40px;
+    }
+
+    .featured-project .work-description::before {
+        width: 40px;
+
+        margin-bottom: 20px;
+    }
+
+    .featured-project .work-description h2 {
+        font-size: 30px;
+
+        margin-bottom: 20px;
+    }
+
+    .featured-project .project-story p {
+        font-size: 14px;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* ABOUT ME PAGE */
+
+    .about-intro {
+        margin-bottom: 35px;
+    }
+
+    .about-profile {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+        padding-bottom: 50px;
+    }
+
+    .about-biography h2 {
+        margin-bottom: 20px;
+    }
+
+    .about-biography > p:not(.about-label) {
+        font-size: 14px;
+    }
+
+    .about-photo {
+        max-width: 450px;
+    }
+
+
+    /* CREATIVE SPECIALTIES */
+
+    .specialty-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .about-specialties {
+        padding: 40px 0 50px;
+    }
+
+    .specialty-card {
+        padding: 30px;
+    }
+
+
+    /* CONTACT INVITATIONS */
+
+    .work-contact,
+    .about-contact {
+        padding: 45px 0 25px;
+    }
+
+
+    /* CONTACT FORM CONFIRMATION */
+
     .form-success {
         min-height: 400px;
+
         padding: 35px 20px;
     }
 
@@ -1822,17 +1934,36 @@ button:focus-visible {
         padding: 18px 22px;
     }
 
+
+    /* PAGE FOOTERS */
+
+    .page-footer {
+        padding: 25px 6%;
+    }
+
+    .page-footer p,
+    .page-footer a {
+        font-size: 9px;
+    }
+
 }
 
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* =====================================================
+   26. ACCESSIBILITY — REDUCED MOTION
+   ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .form-success,
-    .success-circle,
-    .success-check {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
         animation: none !important;
+        transition: none !important;
     }
 
     .success-circle,
@@ -1844,176 +1975,5 @@ button:focus-visible {
 
 
 /* =====================================================
-   26. FEATURED PROJECT — TYPOGRAPHY REFINEMENTS
+   END OF MASTER STYLESHEET
    ===================================================== */
-
-
-/* PULL CORD TITLE */
-
-.featured-project-title {
-    font-family: 'Inter', sans-serif;
-
-    font-size: clamp(42px, 5vw, 72px);
-    font-weight: 400;
-
-    letter-spacing: -2px;
-    line-height: 1.2;
-
-    color: var(--cream);
-
-    margin-top: 10px;
-    margin-bottom: 25px;
-}
-
-
-/* PROJECT DETAILS SPACING */
-
-.featured-project .project-details {
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 30px;
-
-    margin-bottom: 35px;
-}
-
-
-/* ABOUT THE PROJECT SECTION */
-
-.featured-project .work-description {
-    margin-top: 60px;
-}
-
-
-/* CREATIVE PROCESS LABEL */
-
-.featured-project .project-intro-label {
-    display: flex;
-    align-items: center;
-
-    gap: 15px;
-
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--orange);
-
-    margin-bottom: 20px;
-}
-
-
-/* ORANGE ACCENT LINE */
-
-.project-intro-label::before {
-    content: '';
-
-    display: block;
-
-    width: 35px;
-    height: 2px;
-
-    background: var(--orange);
-}
-
-
-/* ABOUT THE PROJECT HEADING */
-
-.featured-project .work-description h2 {
-    font-family: 'Inter', sans-serif;
-
-    font-size: clamp(30px, 3.5vw, 48px);
-    font-weight: 400;
-
-    letter-spacing: -1.5px;
-    line-height: 1.3;
-
-    color: var(--cream);
-
-    margin-bottom: 30px;
-}
-
-.featured-project .work-description h2 span {
-    color: var(--orange);
-}
-
-
-/* PROJECT DESCRIPTION ACCENT */
-
-.project-story {
-    border-left: 2px solid var(--orange);
-
-    padding-left: 25px;
-
-    max-width: 950px;
-}
-
-
-/* PROJECT DESCRIPTION PARAGRAPHS */
-
-.featured-project .project-story p {
-    font-family: 'Inter', sans-serif;
-
-    font-size: 16px;
-    font-weight: 400;
-
-    line-height: 1.9;
-
-    color: var(--muted-text);
-
-    margin-bottom: 20px;
-}
-
-.featured-project .project-story p:last-child {
-    margin-bottom: 0;
-}
-
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-    .featured-project-title {
-        font-size: 42px;
-        letter-spacing: -1px;
-        margin-bottom: 20px;
-    }
-
-    .featured-project .project-details {
-        gap: 15px;
-        margin-bottom: 25px;
-    }
-
-    .featured-project .work-description {
-        margin-top: 40px;
-    }
-
-    .featured-project .work-description h2 {
-        font-size: 30px;
-        margin-bottom: 20px;
-    }
-
-    .project-story {
-        padding-left: 18px;
-    }
-
-    .featured-project .project-story p {
-        font-size: 14px;
-    }
-
-    .featured-project .project-intro-label {
-        font-size: 10px;
-        letter-spacing: 1.5px;
-    }
-
-}
-
-
-
-/* =====================================================
-   END OF CONTACT PAGE STYLING
-   ===================================================== */
-
