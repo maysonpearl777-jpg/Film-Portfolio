@@ -1973,6 +1973,50 @@ button:focus-visible {
 
 }
 
+/* =====================================================
+   27. PROJECT AWARDS
+   ===================================================== */
+
+.project-awards {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 30px;
+
+    margin-top: 30px;
+}
+
+.award-graphic {
+    display: block;
+
+    width: 300px;
+    max-width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    mix-blend-mode: screen;
+}
+
+
+/* MOBILE AWARD STYLING */
+
+@media (max-width: 600px) {
+
+    .project-awards {
+        margin-top: 25px;
+    }
+
+    .award-graphic {
+        width: 230px;
+    }
+
+}
+
 
 /* =====================================================
    END OF MASTER STYLESHEET
