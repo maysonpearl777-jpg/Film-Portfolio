@@ -3,7 +3,17 @@
    MAYSON MCQUEENEY
    CREATIVE PORTFOLIO — MASTER STYLESHEET
    ===================================================== */
+/* =====================================================
+   LOCALLY HOSTED FIGTREE FONT
+   ===================================================== */
 
+@font-face {
+    font-family: 'Figtree';
+    src: url('../fonts/figtree-variable.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: block;
+}
 
 /* =====================================================
    01. COLOR PALETTE & TYPOGRAPHY
