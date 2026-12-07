@@ -2069,6 +2069,41 @@ button:focus-visible {
     }
 
 }
+/* CONTACT — EMAIL AND SOCIAL LINKS */
+
+.email-link,
+.social-links a {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.email-link::after,
+.social-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.email-link:hover,
+.social-links a:hover {
+    color: var(--orange);
+}
+
+.email-link:hover::after,
+.social-links a:hover::after {
+    transform: scaleX(1);
+}
+
+
 
 /* =====================================================
    END OF MASTER STYLESHEET
