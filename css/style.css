@@ -2031,7 +2031,44 @@ button:focus-visible {
     }
 
 }
+/* =====================================================
+   29. CONTACT PAGE — BEHIND-THE-SCENES COLLAGE
+   ===================================================== */
 
+.contact-collage {
+    width: 100%;
+
+    padding: 60px 0 20px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.contact-collage-image {
+    display: block;
+
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+
+/* MOBILE COLLAGE STYLING */
+
+@media (max-width: 600px) {
+
+    .contact-collage {
+        padding: 30px 0 0;
+    }
+
+    .contact-collage-image {
+        width: 100%;
+    }
+
+}
 
 /* =====================================================
    END OF MASTER STYLESHEET
