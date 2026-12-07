@@ -1,2349 +1,271 @@
 
-/* =====================================================
-   MAYSON MCQUEENEY
-   CREATIVE PORTFOLIO — MASTER STYLESHEET
-   ===================================================== */
-
-
-/* =====================================================
-   00. LOCALLY HOSTED FIGTREE FONT
-   ===================================================== */
-
-@font-face {
-    font-family: 'Figtree';
-    src: url('../fonts/figtree-variable.woff2') format('woff2');
-    font-weight: 300 900;
-    font-style: normal;
-    font-display: block;
-}
-
-
-/* =====================================================
-   01. COLOR PALETTE & TYPOGRAPHY
-   ===================================================== */
-
-:root {
-    --dark-purple: #1C1428;
-    --plum: #30203F;
-    --dusty-purple: #60466F;
-    --gradient-purple: #39294A;
-    --orange: #ED9254;
-    --cream: #F1E6D8;
-
-    --border-color: rgba(241, 230, 216, 0.15);
-    --muted-text: rgba(241, 230, 216, 0.8);
+<!DOCTYPE html>
+<html lang="en">
 
-    --main-font: 'Figtree', sans-serif;
+<head>
 
-    --page-gradient: linear-gradient(
-        to bottom,
-        var(--dark-purple) 0%,
-        var(--dark-purple) 30%,
-        var(--gradient-purple) 100%
-    );
-}
+    <meta charset="UTF-8">
 
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-/* =====================================================
-   02. GLOBAL STYLING
-   ===================================================== */
+    <title>About Me | Mayson McQueeney</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <meta name="description"
+          content="Learn more about Mayson McQueeney, a filmmaker and creative specializing in cinematography, editing, and video production.">
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-    font-family: var(--main-font);
-    background: var(--dark-purple);
-}
+    <meta name="theme-color" content="#1C1428">
 
-body {
-    background: var(--page-gradient);
 
-    min-height: 100vh;
-    min-height: 100svh;
+   <!-- LOCALLY HOSTED FONT -->
 
-    color: var(--cream);
+<link rel="preload"
+      href="fonts/figtree-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin>
 
-    font-family: var(--main-font);
-    font-weight: 400;
 
-    -webkit-font-smoothing: antialiased;
+<!-- MASTER STYLESHEET -->
 
-    overflow-x: hidden;
-}
+<link rel="stylesheet" href="css/style.css?v=22">
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+</head>
 
-button,
-input,
-textarea,
-select {
-    font-family: inherit;
-}
 
-button {
-    cursor: pointer;
-}
+<body class="about-page">
 
-img {
-    max-width: 100%;
-}
 
-[hidden] {
-    display: none !important;
-}
+    <!-- NAVIGATION RIBBON -->
 
-::selection {
-    background: var(--orange);
-    color: var(--dark-purple);
-}
+    <header class="site-header">
 
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--orange);
-    outline-offset: 5px;
-}
+        <a href="index.html"
+           class="logo"
+           aria-label="Mayson McQueeney Home">
 
+            Mayson McQueeney
 
-/* =====================================================
-   03. NAVIGATION RIBBON
-   ===================================================== */
+        </a>
 
-.site-header {
-    position: sticky;
-    top: 0;
+        <button class="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="main-nav">
 
-    width: 100%;
-    min-height: 80px;
+            ☰
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+        </button>
 
-    padding: 20px 6%;
+        <nav class="navigation" id="main-nav">
 
-    font-family: var(--main-font);
+            <a href="work.html">My Work</a>
 
-    background: var(--dark-purple);
-    border-bottom: 1px solid var(--border-color);
+            <a href="about.html"
+               class="active"
+               aria-current="page">
 
-    z-index: 100;
-}
+                About Me
 
+            </a>
 
-/* WEBSITE NAME & NAVIGATION TYPOGRAPHY */
+            <a href="contact.html">Contact Me</a>
 
-.logo,
-.navigation a {
-    font-family: var(--main-font);
-    font-size: 14px;
-    font-weight: 400;
+        </nav>
 
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    </header>
 
-    color: var(--cream);
 
-    transition: color 0.3s ease;
-}
+    <!-- MAIN PAGE CONTENT -->
 
-.logo:hover {
-    color: var(--orange);
-}
+    <main class="about-main">
 
 
-/* NAVIGATION LINKS */
+        <!-- HAND-DRAWN PAGE TITLE -->
 
-.navigation {
-    display: flex;
-    align-items: center;
+        <section class="about-intro">
 
-    gap: 40px;
-}
+            <h1 class="page-title">
 
-.navigation a {
-    position: relative;
+                <img src="textdrawings/aboutmetitle.png"
+                     alt="About Me"
+                     class="handdrawn-page-title">
 
-    padding: 6px 0;
-}
+            </h1>
 
-.navigation a:hover,
-.navigation a.active {
-    color: var(--orange);
-}
+        </section>
 
 
-/* HAND-DRAWN ORANGE UNDERLINE */
+        <!-- PERSONAL BIOGRAPHY -->
 
-.navigation a::after {
-    content: '';
+        <section class="about-profile">
 
-    position: absolute;
-    bottom: 0;
-    left: 0;
+            <div class="about-biography">
 
-    width: 100%;
-    height: 2px;
+                <p class="about-label">
 
-    background: var(--orange);
+                    Behind the Camera
 
-    border-radius: 40% 60% 30% 70%;
+                </p>
 
-    transform: scaleX(0) rotate(-2deg);
-    transform-origin: left;
+                <h2>Hi, I'm Mayson!</h2>
 
-    transition: transform 0.3s ease;
-}
+                <p>
 
-.navigation a:hover::after,
-.navigation a.active::after {
-    transform: scaleX(1) rotate(-2deg);
-}
+                    I'm a student filmmaker at the University 
+                    of Iowa with a creative passion
+                    for cinematography, editing, animation, 
+                    production, and visual storytelling.
 
+                </p>
 
-/* MOBILE MENU BUTTON */
+                <p>
 
-.menu-toggle {
-    display: none;
+                    I love being behind the camera bringing
+                    a creaetive vision to life. I've also always
+                    been into anything animation, whether it be 
+                    2D, 3D or claymation. I try to tackle new 
+                    challenges and am inspired to see unique 
+                    perspectives. I believe movies, shows, and 
+                    characters can influence and transform the 
+                    way we see the world.
 
-    background: transparent;
-    border: none;
+                </p>
 
-    color: var(--cream);
+                <a href="contact.html" class="work-button">
 
-    font-size: 25px;
-}
+                    Get In Touch
 
-.site-header a,
-.site-header button {
-    -webkit-tap-highlight-color: transparent;
-}
+                </a>
 
+            </div>
 
-/* =====================================================
-   04. HOMEPAGE LAYOUT
-   ===================================================== */
 
-.homepage {
-    display: grid;
+            <!-- PERSONAL PHOTOGRAPH -->
 
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+            <div class="about-photo">
 
-    min-height: 100vh;
-    min-height: 100svh;
+                <img src="pictures/aboutme.JPG"
+                     alt="Mayson McQueeney">
 
-    isolation: isolate;
-}
+            </div>
 
-.homepage .site-header {
-    grid-column: 1;
-    grid-row: 1;
+        </section>
 
-    position: relative;
-}
 
+        <!-- CREATIVE SPECIALTIES -->
 
-/* =====================================================
-   05. BACKGROUND SHOWREEL
-   ===================================================== */
+        <section class="about-specialties">
 
-.video-background {
-    grid-column: 1;
-    grid-row: 2;
+            <h2>What I do.</h2>
 
-    position: relative;
+            <div class="specialty-grid">
 
-    width: 100%;
-    height: 100%;
-    min-height: 0;
 
-    overflow: hidden;
+                <!-- CINEMATOGRAPHY -->
 
-    background: var(--dark-purple);
+                <article class="specialty-card">
 
-    z-index: 0;
-}
+                    <span class="specialty-number">01</span>
 
-.video-background video {
-    position: absolute;
-    inset: 0;
+                    <h3>Cinematography</h3>
 
-    display: block;
+                    <p>
 
-    width: 100%;
-    height: 100%;
+                        Creating intentional imagery through
+                        composition, lighting, camera movement,
+                        and visual storytelling.
 
-    object-fit: cover;
-    object-position: center;
-}
+                    </p>
 
+                </article>
 
-/* DARK PURPLE VIDEO OVERLAY */
 
-.video-overlay {
-    position: absolute;
-    inset: 0;
+                <!-- EDITING -->
 
-    background: linear-gradient(
-        90deg,
-        rgba(28, 20, 40, 0.55) 0%,
-        rgba(28, 20, 40, 0.40) 50%,
-        rgba(28, 20, 40, 0.25) 100%
-    );
+                <article class="specialty-card">
 
-    pointer-events: none;
-}
+                    <span class="specialty-number">02</span>
 
+                    <h3>Editing</h3>
 
-/* =====================================================
-   06. HOMEPAGE TITLE
-   ===================================================== */
+                    <p>
 
-.home-hero {
-    grid-column: 1;
-    grid-row: 2;
+                        Bringing footage together through
+                        thoughtful pacing, sound, rhythm,
+                        and narrative structure.
 
-    position: relative;
+                    </p>
 
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+                </article>
 
-    min-height: 0;
 
-    padding: 40px 7%;
+                <!-- PRODUCTION -->
 
-    z-index: 2;
-}
+                <article class="specialty-card">
 
-.hero-content {
-    width: 100%;
+                    <span class="specialty-number">03</span>
 
-    text-align: left;
+                    <h3>Production</h3>
 
-    animation: fadeIn 1.2s ease both;
-}
+                    <p>
 
+                        Developing creative ideas and helping
+                        bring projects to life from concept
+                        through completion.
 
-/* CINEMATOGRAPHY EDITING PRODUCTION */
+                    </p>
 
-.hero-subheading {
-    display: flex;
-    flex-wrap: wrap;
+                </article>
 
-    gap: 28px;
+            </div>
 
-    font-size: clamp(12px, 1.2vw, 18px);
-    font-weight: 400;
+        </section>
 
-    letter-spacing: 2px;
-    text-transform: uppercase;
 
-    color: var(--cream);
+        <!-- CONTACT INVITATION -->
 
-    margin-bottom: 12px;
-}
+        <section class="about-contact">
 
+            <h2>Let's make something<span>.</span></h2>
 
-/* HAND-DRAWN NAME */
+            <p>
 
-.hero-name {
-    margin: 0;
-    padding: 0;
-}
+                Interested in collaborating or working together?
 
-.handdrawn-name {
-    display: block;
+            </p>
 
-    width: 55vw;
-    max-width: 950px;
+            <a href="contact.html" class="work-button">
 
-    height: auto;
+                Contact Me
 
-    object-fit: contain;
+            </a>
 
-    margin-left: -2.2%;
-}
+        </section>
 
-.decorative-star {
-    display: none;
-}
 
+    </main>
 
-/* =====================================================
-   07. SHARED BUTTON STYLING
-   ===================================================== */
 
-.work-button {
-    display: inline-flex;
+    <!-- FOOTER -->
 
-    align-items: center;
-    justify-content: center;
+    <footer class="page-footer">
 
-    font-family: var(--main-font);
-    font-size: 14px;
-    font-weight: 400;
+        <p>© 2026 Mayson McQueeney</p>
 
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
+        <a href="#" class="back-to-top">
 
-    color: var(--cream);
-    background: transparent;
+            Back to top ↑
 
-    border: 1px solid var(--cream);
-    border-radius: 0;
+        </a>
 
-    padding: 22px 38px;
-    margin-top: 25px;
+    </footer>
 
-    cursor: pointer;
 
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
+    <!-- JAVASCRIPT -->
 
+    <script src="js/script.js"></script>
 
-/* ORANGE GLOW EFFECT */
+</body>
 
-.work-button:hover,
-.work-button:focus-visible {
-    color: var(--orange);
-
-    border-color: var(--orange);
-
-    background: rgba(237, 146, 84, 0.08);
-
-    box-shadow:
-        0 0 15px rgba(237, 146, 84, 0.25),
-        inset 0 0 10px rgba(237, 146, 84, 0.08);
-}
-
-
-/* =====================================================
-   08. HOMEPAGE FOOTER
-   ===================================================== */
-
-.home-footer {
-    grid-column: 1;
-    grid-row: 3;
-
-    position: relative;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    width: 100%;
-
-    padding: 15px 6%;
-
-    background: transparent;
-
-    border-top: 1px solid var(--border-color);
-
-    z-index: 10;
-}
-
-.home-footer p {
-    font-size: 11px;
-    font-weight: 400;
-
-    letter-spacing: 1px;
-
-    color: var(--muted-text);
-}
-
-
-/* VIDEO PLAY & PAUSE BUTTON */
-
-.video-toggle {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border: 1px solid var(--cream);
-    border-radius: 50%;
-
-    background: transparent;
-    color: var(--cream);
-
-    font-size: 17px;
-
-    transition:
-        color 0.3s ease,
-        background-color 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.video-toggle:hover {
-    color: var(--dark-purple);
-
-    background: var(--orange);
-    border-color: var(--orange);
-}
-
-
-/* =====================================================
-   09. SHARED INTERIOR PAGE LAYOUT
-   ===================================================== */
-
-.work-page,
-.about-page,
-.contact-page {
-    display: flex;
-    flex-direction: column;
-
-    min-height: 100vh;
-    min-height: 100svh;
-}
-
-.work-main,
-.about-main,
-.contact-main {
-    flex: 1;
-
-    width: 100%;
-    max-width: 1400px;
-
-    margin: 0 auto;
-
-    padding: 70px 7% 60px;
-}
-
-
-/* =====================================================
-   10. HAND-DRAWN PAGE TITLES
-   ===================================================== */
-
-.page-title {
-    color: var(--cream);
-
-    font-size: clamp(50px, 7vw, 100px);
-    font-weight: 500;
-
-    letter-spacing: -4px;
-    line-height: 1.1;
-
-    margin-bottom: 20px;
-}
-
-.page-title span {
-    color: var(--orange);
-}
-
-.handdrawn-page-title {
-    display: block;
-
-    width: 500px;
-    max-width: 100%;
-
-    height: auto;
-
-    margin-top: -45px;
-    margin-bottom: -40px;
-    margin-left: -18px;
-}
-
-.page-subheading {
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 28px;
-
-    font-size: 13px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--cream);
-}
-
-
-/* =====================================================
-   11. MY WORK PAGE
-   ===================================================== */
-
-.work-intro {
-    margin-bottom: 65px;
-}
-
-.work-section {
-    padding: 35px 0 65px;
-
-    margin-bottom: 25px;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.work-label {
-    color: var(--orange);
-
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    margin-bottom: 20px;
-}
-
-
-/* =====================================================
-   12. FEATURED PROJECT
-   ===================================================== */
-
-.featured-project {
-    padding-top: 35px;
-}
-
-.featured-project .featured-project-title {
-    font-size: clamp(44px, 5vw, 76px);
-    font-weight: 400;
-
-    letter-spacing: -2px;
-    line-height: 1.15;
-
-    color: var(--cream);
-
-    margin-top: 10px;
-    margin-bottom: 28px;
-}
-
-
-/* PROJECT DETAILS */
-
-.project-details {
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 30px;
-
-    margin-bottom: 35px;
-}
-
-.project-details span {
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-
-    color: var(--orange);
-}
-
-
-/* =====================================================
-   13. PORTFOLIO VIDEO PLAYER
-   ===================================================== */
-
-.portfolio-video {
-    position: relative;
-
-    width: 100%;
-    aspect-ratio: 16 / 9;
-
-    background: #100C17;
-
-    overflow: hidden;
-}
-
-.portfolio-video video,
-.portfolio-video iframe {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-
-    border: none;
-}
-
-
-/* =====================================================
-   14. ABOUT THE PROJECT
-   ===================================================== */
-
-.work-description {
-    margin-top: 30px;
-}
-
-.work-description h2 {
-    font-size: clamp(25px, 3vw, 42px);
-    font-weight: 500;
-
-    letter-spacing: -1px;
-
-    margin-bottom: 15px;
-}
-
-.work-description p {
-    max-width: 750px;
-
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.8;
-
-    color: var(--muted-text);
-}
-
-.featured-project .work-description {
-    margin-top: 65px;
-
-    padding-top: 10px;
-}
-
-
-/* ORANGE ACCENT LINE */
-
-.featured-project .work-description::before {
-    content: '';
-
-    display: block;
-
-    width: 55px;
-    height: 2px;
-
-    background: var(--orange);
-
-    margin-bottom: 25px;
-}
-
-.featured-project .work-description h2 {
-    font-size: clamp(30px, 3.5vw, 46px);
-    font-weight: 400;
-
-    letter-spacing: -1.5px;
-    line-height: 1.3;
-
-    color: var(--cream);
-
-    margin-bottom: 30px;
-}
-
-.featured-project .work-description h2 span {
-    color: var(--orange);
-}
-
-
-/* PROJECT DESCRIPTION */
-
-.featured-project .project-story {
-    max-width: 900px;
-
-    padding: 0;
-
-    border: none;
-}
-
-.featured-project .project-story p {
-    max-width: 100%;
-
-    font-size: 16px;
-    font-weight: 400;
-
-    line-height: 1.9;
-
-    color: var(--muted-text);
-
-    margin-bottom: 25px;
-}
-
-.featured-project .project-story p:last-child {
-    margin-bottom: 0;
-}
-
-.featured-project .project-intro-label {
-    display: none;
-}
-
-
-/* =====================================================
-   15. PROJECT AWARDS
-   ===================================================== */
-
-.project-awards {
-    display: flex;
-    flex-wrap: wrap;
-
-    align-items: center;
-    justify-content: flex-start;
-
-    gap: 30px;
-
-    margin-top: 30px;
-}
-
-.award-graphic {
-    display: block;
-
-    width: 300px;
-    max-width: 100%;
-
-    height: auto;
-
-    object-fit: contain;
-
-    mix-blend-mode: screen;
-
-    filter: brightness(0)
-            saturate(100%)
-            invert(92%)
-            sepia(13%)
-            saturate(310%)
-            hue-rotate(345deg)
-            brightness(103%)
-            contrast(89%);
-}
-
-
-/* =====================================================
-   16. PROJECT CREDITS
-   ===================================================== */
-
-.project-credits {
-    padding: 65px 0 80px;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.credits-title {
-    font-size: clamp(36px, 4.5vw, 60px);
-    font-weight: 400;
-
-    letter-spacing: -2px;
-    line-height: 1.2;
-
-    color: var(--cream);
-
-    margin-bottom: 20px;
-}
-
-.credits-title span {
-    color: var(--orange);
-}
-
-.credits-description {
-    max-width: 750px;
-
-    font-size: 16px;
-    font-weight: 400;
-
-    line-height: 1.8;
-
-    color: var(--muted-text);
-
-    margin-bottom: 45px;
-}
-
-
-/* PROJECT CREDITS TABLE */
-
-.credits-table {
-    width: 100%;
-
-    border-collapse: collapse;
-    table-layout: fixed;
-
-    text-align: left;
-}
-
-.credits-table th {
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--orange);
-
-    padding: 15px 15px 20px 0;
-
-    border-bottom: 1px solid var(--orange);
-}
-
-
-/* COLUMN WIDTHS */
-
-.credits-table th:nth-child(1) {
-    width: 30%;
-}
-
-.credits-table th:nth-child(2) {
-    width: 22%;
-}
-
-.credits-table th:nth-child(3) {
-    width: 23%;
-}
-
-.credits-table th:nth-child(4) {
-    width: 15%;
-}
-
-.credits-table th:nth-child(5) {
-    width: 10%;
-}
-
-
-/* INDIVIDUAL PROJECT ROWS */
-
-.credits-table td {
-    font-size: 14px;
-    font-weight: 400;
-
-    line-height: 1.6;
-
-    padding: 28px 15px 28px 0;
-
-    color: var(--muted-text);
-
-    border-bottom: 1px solid var(--border-color);
-
-    overflow-wrap: anywhere;
-
-    transition: background-color 0.3s ease;
-}
-
-.credits-table tbody tr:hover td {
-    background: rgba(237, 146, 84, 0.035);
-}
-
-.credits-table .credit-project {
-    font-size: 18px;
-    font-weight: 500;
-
-    color: var(--cream);
-}
-
-
-/* PROJECT LINKS */
-
-.credit-link a {
-    display: inline-block;
-
-    color: var(--orange);
-
-    font-size: 12px;
-
-    letter-spacing: 1px;
-    text-transform: uppercase;
-
-    transition:
-        color 0.3s ease,
-        transform 0.3s ease;
-}
-
-.credit-link a:hover {
-    color: var(--cream);
-
-    transform: translate(2px, -2px);
-}
-
-.no-project-link {
-    color: var(--muted-text);
-}
-
-
-/* =====================================================
-   17. ABOUT ME PAGE
-   ===================================================== */
-
-.about-intro {
-    margin-bottom: 60px;
-}
-
-
-/* TWO-COLUMN BIOGRAPHY */
-
-.about-profile {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 0.85fr);
-
-    align-items: center;
-
-    gap: 8%;
-
-    padding-bottom: 80px;
-}
-
-.about-label {
-    color: var(--orange);
-
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    margin-bottom: 20px;
-}
-
-.about-biography h2 {
-    font-size: clamp(30px, 4vw, 55px);
-    font-weight: 400;
-
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-
-    margin-bottom: 30px;
-}
-
-.about-biography > p:not(.about-label) {
-    max-width: 650px;
-
-    font-size: 16px;
-    font-weight: 400;
-
-    line-height: 1.9;
-
-    color: var(--muted-text);
-
-    margin-bottom: 22px;
-}
-
-
-/* PERSONAL PHOTOGRAPH */
-
-.about-photo {
-    width: 100%;
-
-    overflow: hidden;
-}
-
-.about-photo img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    object-fit: cover;
-}
-
-
-/* OPTIONAL PHOTO PLACEHOLDER */
-
-.about-photo-placeholder {
-    width: 100%;
-
-    aspect-ratio: 3 / 4;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--plum);
-
-    border: 1px solid var(--border-color);
-}
-
-.about-photo-placeholder p {
-    font-size: 13px;
-
-    letter-spacing: 1px;
-
-    color: var(--muted-text);
-}
-
-
-/* =====================================================
-   18. CREATIVE SPECIALTIES
-   ===================================================== */
-
-.about-specialties {
-    padding: 65px 0 80px;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.about-specialties > h2 {
-    font-size: clamp(30px, 4vw, 45px);
-    font-weight: 400;
-
-    letter-spacing: -1px;
-
-    margin-bottom: 40px;
-}
-
-.about-specialties > h2 span {
-    color: var(--orange);
-}
-
-.specialty-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 25px;
-}
-
-.specialty-card {
-    padding: 35px 28px;
-
-    background: transparent;
-
-    border: 1px solid rgba(241, 230, 216, 0.2);
-
-    transition:
-        border-color 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.specialty-card:hover {
-    border-color: var(--orange);
-
-    background: rgba(237, 146, 84, 0.04);
-
-    box-shadow:
-        0 0 15px rgba(237, 146, 84, 0.10);
-}
-
-.specialty-number {
-    display: block;
-
-    color: var(--orange);
-
-    font-size: 13px;
-    letter-spacing: 2px;
-
-    margin-bottom: 25px;
-}
-
-.specialty-card h3 {
-    font-size: clamp(17px, 1.6vw, 22px);
-    font-weight: 500;
-
-    margin-bottom: 18px;
-}
-
-.specialty-card p {
-    font-size: 14px;
-    line-height: 1.8;
-
-    color: var(--muted-text);
-}
-
-
-/* =====================================================
-   19. MY CREATIVE PROCESS
-   ===================================================== */
-
-.creative-process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 25px;
-}
-
-.creative-process-grid .specialty-card {
-    padding: 40px 35px;
-}
-
-.creative-process-grid .specialty-card h3 {
-    font-size: clamp(20px, 2vw, 26px);
-}
-
-.creative-process-grid .specialty-card p {
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-
-/* HAND-DRAWN CREATIVE PROCESS ROADMAP */
-
-.creative-process-artwork {
-    display: block;
-
-    width: 100%;
-    max-width: 1200px;
-
-    height: auto;
-
-    margin: 30px auto;
-
-    object-fit: contain;
-}
-
-
-/* =====================================================
-   20. SHARED CONTACT INVITATIONS
-   ===================================================== */
-
-.work-contact,
-.about-contact {
-    padding: 70px 0 40px;
-
-    text-align: center;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.work-contact h2,
-.about-contact h2 {
-    font-size: clamp(30px, 4vw, 55px);
-    font-weight: 400;
-
-    letter-spacing: -1.5px;
-
-    margin-bottom: 20px;
-}
-
-.work-contact h2 span,
-.about-contact h2 span {
-    color: var(--orange);
-}
-
-.work-contact p,
-.about-contact p {
-    font-size: 15px;
-    line-height: 1.7;
-
-    color: var(--muted-text);
-}
-
-.work-contact p {
-    margin-bottom: 30px;
-}
-
-.contact-link {
-    display: inline-block;
-
-    color: var(--orange);
-
-    border-bottom: 1px solid var(--orange);
-
-    padding-bottom: 8px;
-
-    font-size: 13px;
-
-    text-transform: uppercase;
-    letter-spacing: 2px;
-
-    transition: color 0.3s ease;
-}
-
-.contact-link:hover {
-    color: var(--cream);
-}
-
-
-/* =====================================================
-   21. CONTACT ME PAGE
-   ===================================================== */
-
-.contact-intro {
-    margin-bottom: 60px;
-}
-
-
-/* TWO-COLUMN CONTACT LAYOUT */
-
-.contact-layout {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    align-items: start;
-
-    gap: 10%;
-
-    padding-bottom: 60px;
-}
-
-.contact-label {
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--orange);
-
-    margin-bottom: 20px;
-}
-
-.contact-information h2 {
-    font-size: clamp(32px, 4vw, 55px);
-    font-weight: 400;
-
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-
-    color: var(--cream);
-
-    margin-bottom: 30px;
-}
-
-.contact-information h2 span {
-    color: var(--orange);
-}
-
-.contact-description {
-    max-width: 550px;
-
-    font-size: 16px;
-    font-weight: 400;
-
-    line-height: 1.9;
-
-    color: var(--muted-text);
-
-    margin-bottom: 22px;
-}
-
-
-/* =====================================================
-   22. EMAIL & SOCIAL MEDIA LINKS
-   ===================================================== */
-
-.contact-detail {
-    padding-top: 25px;
-    margin-top: 30px;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.contact-detail h3 {
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--orange);
-
-    margin-bottom: 15px;
-}
-
-.contact-detail p,
-.contact-detail a {
-    font-size: 14px;
-    font-weight: 400;
-
-    line-height: 1.8;
-
-    color: var(--cream);
-
-    overflow-wrap: anywhere;
-
-    transition: color 0.3s ease;
-}
-
-.contact-detail a:hover {
-    color: var(--orange);
-}
-
-.social-links {
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 25px;
-}
-
-.social-links a {
-    font-size: 12px;
-
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-
-/* ANIMATED LINK UNDERLINES */
-
-.email-link,
-.social-links a {
-    display: inline-block;
-
-    position: relative;
-
-    padding-bottom: 5px;
-
-    transition: color 0.3s ease;
-}
-
-.email-link::after,
-.social-links a::after {
-    content: '';
-
-    position: absolute;
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-    height: 1px;
-
-    background: var(--orange);
-
-    transform: scaleX(0);
-    transform-origin: left;
-
-    transition: transform 0.3s ease;
-}
-
-.email-link:hover,
-.social-links a:hover {
-    color: var(--orange);
-}
-
-.email-link:hover::after,
-.social-links a:hover::after {
-    transform: scaleX(1);
-}
-
-
-/* OPTIONAL HAND-DRAWN ILLUSTRATION */
-
-.contact-drawing {
-    display: block;
-
-    width: 220px;
-    max-width: 100%;
-
-    height: auto;
-
-    margin-top: 40px;
-}
-
-
-/* =====================================================
-   23. CONTACT FORM
-   ===================================================== */
-
-.contact-form-container {
-    width: 100%;
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-
-    gap: 25px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-
-    gap: 12px;
-}
-
-.form-group label {
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    color: var(--cream);
-}
-
-
-/* INPUT BOXES */
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-
-    padding: 18px 20px;
-
-    background: transparent;
-
-    border: 1px solid rgba(241, 230, 216, 0.25);
-    border-radius: 0;
-
-    color: var(--cream);
-
-    font-family: var(--main-font);
-    font-size: 14px;
-    font-weight: 400;
-
-    line-height: 1.6;
-
-    transition:
-        border-color 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: rgba(241, 230, 216, 0.45);
-}
-
-
-/* ORANGE FIELD HIGHLIGHT */
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-
-    border-color: var(--orange);
-
-    background: rgba(237, 146, 84, 0.03);
-
-    box-shadow:
-        0 0 12px rgba(237, 146, 84, 0.12);
-}
-
-.form-group textarea {
-    min-height: 180px;
-
-    resize: vertical;
-}
-
-
-/* SEND MESSAGE BUTTON */
-
-.contact-form .work-button {
-    width: 100%;
-
-    margin-top: 5px;
-}
-
-.contact-form .work-button:disabled {
-    opacity: 0.5;
-
-    cursor: wait;
-}
-
-.contact-form .work-button:disabled:hover {
-    color: var(--cream);
-
-    border-color: var(--cream);
-
-    background: transparent;
-
-    box-shadow: none;
-}
-
-.form-note {
-    font-size: 12px;
-
-    line-height: 1.6;
-
-    color: var(--muted-text);
-
-    text-align: center;
-}
-
-
-/* =====================================================
-   24. CONTACT FORM CONFIRMATION
-   ===================================================== */
-
-.form-success {
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 480px;
-
-    padding: 55px 35px;
-
-    text-align: center;
-
-    background: rgba(237, 146, 84, 0.025);
-
-    border: 1px solid var(--orange);
-
-    animation: fadeIn 0.7s ease both;
-}
-
-
-/* HAND-DRAWN SUCCESS GRAPHIC */
-
-.success-drawing {
-    display: block;
-
-    width: 90px;
-    height: 90px;
-
-    margin-bottom: 30px;
-
-    fill: none;
-    stroke: var(--orange);
-
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.success-circle {
-    stroke-width: 1.8;
-
-    stroke-dasharray: 300;
-    stroke-dashoffset: 300;
-
-    animation: drawSuccess 0.8s ease forwards;
-}
-
-.success-check {
-    stroke-width: 3.5;
-
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-
-    animation: drawSuccess 0.5s ease 0.6s forwards;
-}
-
-
-/* SUCCESS MESSAGE */
-
-.form-success .success-label {
-    font-size: 11px;
-    font-weight: 400;
-
-    letter-spacing: 3px;
-    text-transform: uppercase;
-
-    color: var(--orange);
-
-    margin-bottom: 20px;
-}
-
-.form-success h2 {
-    font-size: clamp(26px, 3vw, 38px);
-    font-weight: 400;
-
-    letter-spacing: -1px;
-    line-height: 1.3;
-
-    color: var(--cream);
-
-    margin-bottom: 20px;
-}
-
-.form-success h2 span {
-    color: var(--orange);
-}
-
-.form-success .success-description {
-    max-width: 340px;
-
-    font-size: 15px;
-    font-weight: 400;
-
-    line-height: 1.8;
-
-    color: var(--muted-text);
-
-    margin-bottom: 20px;
-}
-
-.form-success .work-button {
-    margin-top: 15px;
-
-    padding: 20px 30px;
-}
-
-
-/* SEND ANOTHER MESSAGE */
-
-.send-another {
-    display: inline-block;
-
-    appearance: none;
-
-    background: transparent;
-
-    border: none;
-    border-radius: 0;
-
-    color: var(--cream);
-
-    font-size: 12px;
-    font-weight: 400;
-
-    letter-spacing: 0.5px;
-
-    text-decoration: underline;
-    text-underline-offset: 5px;
-
-    margin-top: 30px;
-    padding: 8px;
-
-    cursor: pointer;
-
-    transition: color 0.3s ease;
-}
-
-.send-another:hover {
-    color: var(--orange);
-}
-
-
-/* FORM STATUS AND ERRORS */
-
-.form-status {
-    font-size: 13px;
-
-    line-height: 1.7;
-
-    text-align: center;
-
-    color: var(--cream);
-}
-
-.form-status:empty {
-    display: none;
-}
-
-.form-status.error {
-    color: var(--orange);
-
-    padding: 15px;
-
-    border: 1px solid var(--orange);
-
-    background: rgba(237, 146, 84, 0.05);
-}
-
-
-/* =====================================================
-   25. CONTACT PAGE — BEHIND-THE-SCENES COLLAGE
-   ===================================================== */
-
-.contact-collage {
-    display: block;
-
-    width: 100%;
-
-    padding: 60px 0 20px;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.contact-collage-image {
-    display: block;
-
-    width: 100%;
-    max-width: 1200px;
-
-    height: auto;
-
-    margin: 0 auto;
-
-    object-fit: contain;
-}
-
-
-/* =====================================================
-   26. INTERIOR PAGE FOOTERS
-   ===================================================== */
-
-.page-footer {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-
-    background: transparent;
-
-    padding: 30px 6%;
-
-    border-top: 1px solid var(--border-color);
-}
-
-.page-footer p,
-.page-footer a {
-    font-size: 11px;
-    font-weight: 400;
-
-    letter-spacing: 1px;
-
-    color: var(--cream);
-}
-
-.page-footer a {
-    transition: color 0.3s ease;
-}
-
-.page-footer a:hover {
-    color: var(--orange);
-}
-
-
-/* =====================================================
-   27. WEBSITE ANIMATIONS
-   ===================================================== */
-
-@keyframes fadeIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-@keyframes drawSuccess {
-
-    to {
-        stroke-dashoffset: 0;
-    }
-
-}
-
-
-/* =====================================================
-   28. TABLET RESPONSIVENESS
-   ===================================================== */
-
-@media (max-width: 1000px) {
-
-    .navigation {
-        gap: 25px;
-    }
-
-    .handdrawn-name {
-        width: 70vw;
-    }
-
-    .hero-subheading {
-        gap: 18px;
-        letter-spacing: 1.5px;
-    }
-
-    .about-profile {
-        gap: 5%;
-    }
-
-    .specialty-grid {
-        gap: 15px;
-    }
-
-    .specialty-card {
-        padding: 25px 20px;
-    }
-
-    .creative-process-grid {
-        gap: 20px;
-    }
-
-    .creative-process-grid .specialty-card {
-        padding: 30px;
-    }
-
-}
-
-
-@media (max-width: 900px) {
-
-    .contact-layout {
-        gap: 6%;
-    }
-
-}
-
-
-/* =====================================================
-   29. MOBILE NAVIGATION & CONTACT PAGE
-   ===================================================== */
-
-@media (max-width: 760px) {
-
-    .site-header {
-        min-height: 65px;
-
-        padding: 18px 6%;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .navigation {
-        display: none;
-
-        position: absolute;
-
-        top: 100%;
-        left: 0;
-
-        width: 100%;
-
-        padding: 30px 6%;
-
-        background: var(--dark-purple);
-
-        flex-direction: column;
-        align-items: flex-start;
-
-        gap: 25px;
-
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .navigation.open {
-        display: flex;
-    }
-
-
-    /* CONTACT PAGE */
-
-    .contact-layout {
-        grid-template-columns: 1fr;
-
-        gap: 50px;
-
-        padding-bottom: 30px;
-    }
-
-    .contact-intro {
-        margin-bottom: 35px;
-    }
-
-    .contact-information h2 {
-        margin-bottom: 20px;
-    }
-
-    .contact-description {
-        font-size: 14px;
-    }
-
-    .contact-form {
-        gap: 20px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-        font-size: 16px;
-
-        padding: 16px;
-    }
-
-    .contact-drawing {
-        width: 160px;
-    }
-
-
-    /* PROJECT CREDITS */
-
-    .project-credits {
-        padding: 40px 0 50px;
-    }
-
-    .credits-title {
-        font-size: 36px;
-
-        letter-spacing: -1px;
-    }
-
-    .credits-description {
-        font-size: 14px;
-
-        margin-bottom: 30px;
-    }
-
-    .credits-table,
-    .credits-table tbody,
-    .credits-table tr,
-    .credits-table td {
-        display: block;
-
-        width: 100%;
-    }
-
-    .credits-table thead {
-        position: absolute;
-
-        width: 1px;
-        height: 1px;
-
-        overflow: hidden;
-
-        clip-path: inset(50%);
-    }
-
-    .credits-table tbody tr {
-        padding: 22px 0;
-
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .credits-table tbody tr:first-child {
-        border-top: 1px solid var(--orange);
-    }
-
-    .credits-table td {
-        padding: 6px 0;
-
-        border: none;
-
-        font-size: 13px;
-    }
-
-    .credits-table .credit-project {
-        font-size: 22px;
-
-        padding-bottom: 12px;
-    }
-
-    .credit-director::before,
-    .credit-role::before,
-    .credit-date::before,
-    .credit-link::before {
-        content: attr(data-label) ": ";
-
-        color: var(--orange);
-
-        font-size: 10px;
-
-        letter-spacing: 1px;
-        text-transform: uppercase;
-
-        margin-right: 8px;
-    }
-
-}
-
-
-/* =====================================================
-   30. MOBILE PAGE RESPONSIVENESS
-   ===================================================== */
-
-@media (max-width: 600px) {
-
-
-    /* HOMEPAGE */
-
-    .home-hero {
-        padding: 40px 6%;
-    }
-
-    .hero-subheading {
-        font-size: 11px;
-
-        letter-spacing: 0.8px;
-
-        gap: 12px;
-
-        margin-bottom: 8px;
-    }
-
-    .handdrawn-name {
-        width: 100%;
-        max-width: none;
-
-        margin-left: -2%;
-    }
-
-    .video-overlay {
-        background: rgba(28, 20, 40, 0.50);
-    }
-
-
-    /* SHARED BUTTONS */
-
-    .work-button {
-        font-size: 12px;
-
-        letter-spacing: 1.5px;
-
-        padding: 18px 25px;
-
-        margin-top: 15px;
-    }
-
-
-    /* HOMEPAGE FOOTER */
-
-    .home-footer {
-        padding: 12px 6%;
-    }
-
-    .home-footer p {
-        font-size: 9px;
-    }
-
-
-    /* INTERIOR PAGES */
-
-    .work-main,
-    .about-main,
-    .contact-main {
-        padding: 45px 6% 40px;
-    }
-
-
-    /* PAGE TITLES */
-
-    .page-title {
-        letter-spacing: -2px;
-    }
-
-    .handdrawn-page-title {
-        width: 300px;
-
-        margin-top: -25px;
-        margin-bottom: -20px;
-        margin-left: -11px;
-    }
-
-    .page-subheading {
-        font-size: 10px;
-
-        letter-spacing: 1px;
-
-        gap: 12px;
-    }
-
-
-    /* MY WORK PAGE */
-
-    .work-intro {
-        margin-bottom: 40px;
-    }
-
-    .work-section {
-        padding: 25px 0 40px;
-    }
-
-    .featured-project .featured-project-title {
-        font-size: 44px;
-
-        letter-spacing: -1px;
-
-        margin-bottom: 20px;
-    }
-
-    .project-details {
-        gap: 15px;
-
-        margin-bottom: 25px;
-    }
-
-    .project-details span {
-        font-size: 11px;
-    }
-
-
-    /* PROJECT DESCRIPTION */
-
-    .work-description {
-        margin-top: 20px;
-    }
-
-    .work-description p {
-        font-size: 14px;
-    }
-
-    .featured-project .work-description {
-        margin-top: 40px;
-    }
-
-    .featured-project .work-description::before {
-        width: 40px;
-
-        margin-bottom: 20px;
-    }
-
-    .featured-project .work-description h2 {
-        font-size: 30px;
-
-        margin-bottom: 20px;
-    }
-
-    .featured-project .project-story p {
-        font-size: 14px;
-
-        margin-bottom: 20px;
-    }
-
-    .featured-project .project-story p:last-child {
-        margin-bottom: 0;
-    }
-
-
-    /* PROJECT AWARDS */
-
-    .project-awards {
-        margin-top: 25px;
-    }
-
-    .award-graphic {
-        width: 230px;
-    }
-
-
-    /* ABOUT ME PAGE */
-
-    .about-intro {
-        margin-bottom: 35px;
-    }
-
-    .about-profile {
-        grid-template-columns: 1fr;
-
-        gap: 40px;
-
-        padding-bottom: 50px;
-    }
-
-    .about-biography h2 {
-        margin-bottom: 20px;
-    }
-
-    .about-biography > p:not(.about-label) {
-        font-size: 14px;
-    }
-
-    .about-photo {
-        max-width: 450px;
-    }
-
-
-    /* CREATIVE SPECIALTIES */
-
-    .specialty-grid {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-    }
-
-    .about-specialties {
-        padding: 40px 0 50px;
-    }
-
-    .specialty-card {
-        padding: 30px;
-    }
-
-
-    /* MY CREATIVE PROCESS */
-
-    .creative-process-grid {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-    }
-
-    .creative-process-grid .specialty-card {
-        padding: 30px;
-    }
-
-    .creative-process-artwork {
-        width: 100%;
-
-        margin: 20px auto;
-    }
-
-
-    /* CONTACT INVITATIONS */
-
-    .work-contact,
-    .about-contact {
-        padding: 45px 0 25px;
-    }
-
-
-    /* CONTACT FORM CONFIRMATION */
-
-    .form-success {
-        min-height: 400px;
-
-        padding: 35px 20px;
-    }
-
-    .success-drawing {
-        width: 70px;
-        height: 70px;
-    }
-
-    .form-success .success-description {
-        font-size: 14px;
-    }
-
-    .form-success .work-button {
-        padding: 18px 22px;
-    }
-
-
-    /* CONTACT PAGE COLLAGE */
-
-    .contact-collage {
-        padding: 30px 0 0;
-    }
-
-    .contact-collage-image {
-        width: 100%;
-    }
-
-
-    /* PAGE FOOTERS */
-
-    .page-footer {
-        padding: 25px 6%;
-    }
-
-    .page-footer p,
-    .page-footer a {
-        font-size: 9px;
-    }
-
-}
-
-
-/* =====================================================
-   31. ACCESSIBILITY — REDUCED MOTION
-   ===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
-    .success-circle,
-    .success-check {
-        stroke-dashoffset: 0;
-    }
-
-}
-
-
-/* =====================================================
-   END OF MASTER STYLESHEET
-   ===================================================== */
+</html>
