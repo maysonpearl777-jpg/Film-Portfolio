@@ -2323,7 +2323,17 @@ button:focus-visible {
     }
 
 }
+/* =====================================================
+   NAVIGATION RIBBON — FIGTREE FONT
+   ===================================================== */
 
+.site-header,
+.site-header .logo,
+.site-header .navigation,
+.site-header .navigation a,
+.site-header .menu-toggle {
+    font-family: 'Figtree', sans-serif;
+}
 
 /* =====================================================
    END OF MASTER STYLESHEET
