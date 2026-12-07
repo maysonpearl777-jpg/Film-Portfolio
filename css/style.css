@@ -2024,7 +2024,308 @@ button:focus-visible {
 
 }
 
+/* =====================================================
+   28. PROJECT CREDITS
+   ===================================================== */
+
+.project-credits {
+    padding: 65px 0 80px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* SECTION TITLE */
+
+.credits-title {
+    font-family: var(--main-font);
+
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 400;
+
+    letter-spacing: -2px;
+    line-height: 1.2;
+
+    color: var(--cream);
+
+    margin-bottom: 20px;
+}
+
+.credits-title span {
+    color: var(--orange);
+}
+
+
+/* SECTION DESCRIPTION */
+
+.credits-description {
+    max-width: 750px;
+
+    font-family: var(--main-font);
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: var(--muted-text);
+
+    margin-bottom: 45px;
+}
+
+
+/* PROJECT CREDITS TABLE */
+
+.credits-table {
+    width: 100%;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    text-align: left;
+}
+
+
+/* COLUMN HEADINGS */
+
+.credits-table th {
+    font-family: var(--main-font);
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--orange);
+
+    padding: 15px 15px 20px 0;
+
+    border-bottom: 1px solid var(--orange);
+}
+
+
+/* COLUMN WIDTHS */
+
+.credits-table th:nth-child(1) {
+    width: 30%;
+}
+
+.credits-table th:nth-child(2) {
+    width: 22%;
+}
+
+.credits-table th:nth-child(3) {
+    width: 23%;
+}
+
+.credits-table th:nth-child(4) {
+    width: 15%;
+}
+
+.credits-table th:nth-child(5) {
+    width: 10%;
+}
+
+
+/* INDIVIDUAL PROJECT ROWS */
+
+.credits-table td {
+    font-family: var(--main-font);
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    padding: 28px 15px 28px 0;
+
+    color: var(--muted-text);
+
+    border-bottom: 1px solid var(--border-color);
+
+    overflow-wrap: anywhere;
+
+    transition: background-color 0.3s ease;
+}
+
+
+/* SUBTLE ORANGE ROW HOVER */
+
+.credits-table tbody tr:hover td {
+    background: rgba(237, 146, 84, 0.035);
+}
+
+
+/* PROJECT NAME */
+
+.credits-table .credit-project {
+    font-size: 18px;
+    font-weight: 500;
+
+    color: var(--cream);
+}
+
+
+/* DIRECTOR NAME */
+
+.credits-table .credit-director {
+    font-size: 14px;
+    font-weight: 400;
+
+    color: var(--muted-text);
+}
+
+
+/* PRODUCTION ROLE */
+
+.credits-table .credit-role {
+    font-size: 14px;
+    font-weight: 400;
+
+    color: var(--muted-text);
+}
+
+
+/* PROJECT DATE */
+
+.credits-table .credit-date {
+    font-size: 14px;
+    font-weight: 400;
+
+    color: var(--muted-text);
+}
+
+
+/* PROJECT LINKS */
+
+.credit-link a {
+    display: inline-block;
+
+    color: var(--orange);
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.credit-link a:hover {
+    color: var(--cream);
+
+    transform: translate(2px, -2px);
+}
+
+
+/* PROJECTS WITHOUT A LINK */
+
+.no-project-link {
+    color: var(--muted-text);
+}
+
+
+/* =====================================================
+   29. MOBILE PROJECT CREDITS
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .project-credits {
+        padding: 40px 0 50px;
+    }
+
+    .credits-title {
+        font-size: 36px;
+
+        letter-spacing: -1px;
+    }
+
+    .credits-description {
+        font-size: 14px;
+
+        margin-bottom: 30px;
+    }
+
+
+    /* STACK PROJECT INFORMATION */
+
+    .credits-table,
+    .credits-table tbody,
+    .credits-table tr,
+    .credits-table td {
+        display: block;
+
+        width: 100%;
+    }
+
+
+    /* VISUALLY HIDE TABLE HEADINGS */
+
+    .credits-table thead {
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+    }
+
+
+    /* INDIVIDUAL PROJECT CONTAINERS */
+
+    .credits-table tbody tr {
+        padding: 22px 0;
+
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .credits-table tbody tr:first-child {
+        border-top: 1px solid var(--orange);
+    }
+
+
+    /* PROJECT INFORMATION */
+
+    .credits-table td {
+        padding: 6px 0;
+
+        border: none;
+
+        font-size: 13px;
+    }
+
+    .credits-table .credit-project {
+        font-size: 22px;
+
+        padding-bottom: 12px;
+    }
+
+
+    /* MOBILE INFORMATION LABELS */
+
+    .credit-director::before,
+    .credit-role::before,
+    .credit-date::before,
+    .credit-link::before {
+        content: attr(data-label) ": ";
+
+        color: var(--orange);
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+        text-transform: uppercase;
+
+        margin-right: 8px;
+    }
+
+}
+
 
 /* =====================================================
    END OF MASTER STYLESHEET
    ===================================================== */
+
