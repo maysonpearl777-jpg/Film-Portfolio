@@ -19,7 +19,7 @@
     --border-color: rgba(241, 230, 216, 0.15);
     --muted-text: rgba(241, 230, 216, 0.8);
 
-    --main-font: 'Inter', sans-serif;
+    --main-font: 'Figtree', sans-serif;
 }
 
 
@@ -54,7 +54,7 @@ a {
 
 button {
     font-family: inherit;
-    cursor: pointer;
+    cursor: poFigtree;
 }
 
 img {
@@ -264,7 +264,7 @@ button:focus-visible {
         rgba(28, 20, 40, 0.25) 100%
     );
 
-    pointer-events: none;
+    poFigtree-events: none;
 }
 
 
