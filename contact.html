@@ -19,7 +19,7 @@
 
     <!-- STYLESHEET -->
 
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
 
 
     <!-- INTER FONT -->
@@ -143,9 +143,9 @@
 
                     <h3>Email</h3>
 
-                    <!-- Replace with your professional email -->
-
-                    <p>Email address coming soon.</p>
+                    <p>
+                        Reach out directly using the contact form.
+                    </p>
 
                 </div>
 
@@ -176,10 +176,10 @@
 
             <div class="contact-form-container">
 
-               <form class="contact-form"
-                  id="contact-form"
-                  action="https://formspree.io/f/YOUR_FORM_ID"
-                  method="POST">
+                <form class="contact-form"
+                      id="contact-form"
+                      action="https://formspree.io/f/mzegbwee"
+                      method="POST">
 
 
                     <!-- NAME -->
@@ -260,29 +260,92 @@
                     </div>
 
 
+                    <!-- SPAM PROTECTION -->
+
+                    <div hidden>
+
+                        <input type="text"
+                               name="_gotcha"
+                               tabindex="-1"
+                               autocomplete="off">
+
+                    </div>
+
+
                     <!-- SUBMIT BUTTON -->
 
                     <button type="submit"
-                        class="work-button">
+                            class="work-button"
+                            id="submit-button">
 
-                    Send Message ↗
+                        Send Message ↗
 
                     </button>
 
+
+                    <!-- FORM STATUS -->
+
+                    <p id="form-status"
+                       class="form-status"
+                       role="status"
+                       aria-live="polite"></p>
+
+
+                    <!-- PRIVACY NOTE -->
+
                     <p class="form-note">
 
-                    Your information will only be used to respond
-                    to your inquiry. Messages are processed through
-                    Formspree.
+                        Messages are processed through
+                        Formspree to respond to your inquiry.
 
-</p>
+                    </p>
 
                 </form>
+
+
+                <!-- SUCCESS CONFIRMATION -->
+
+                <div id="form-success"
+                     class="form-success"
+                     tabindex="-1"
+                     hidden>
+
+                    <span class="success-icon"
+                          aria-hidden="true">
+
+                        ✓
+
+                    </span>
+
+                    <h2>Message sent<span>!</span></h2>
+
+                    <p>
+
+                        Thank you for reaching out.
+                        I'll be in touch as soon as possible.
+
+                    </p>
+
+                    <a href="work.html"
+                       class="work-button">
+
+                        Back To My Work
+
+                    </a>
+
+                    <button type="button"
+                            id="send-another"
+                            class="send-another">
+
+                        Send another message
+
+                    </button>
+
+                </div>
 
             </div>
 
         </section>
-
 
     </main>
 
