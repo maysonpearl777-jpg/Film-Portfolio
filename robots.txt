@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maysonpearl777-jpg.github.io/Mayson-McQueeney/sitemap.xml
